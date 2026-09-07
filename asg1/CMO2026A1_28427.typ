@@ -103,8 +103,8 @@ We rerun Armijo line search with $alpha_text("init") = 10^(-3)$.
   requiring $10040$ iterations to traverse the distance that Run B covers in 41 steps.
 
 #figure(
-  image("plots/q1_c_convergence_28427.png", width: 75%),
-  caption: [Convergence trajectory comparison between Run B and Run C]
+  image("plots/q1_c_convergence_Adheesh_Trivedi_28427.png", width: 75%),
+  caption: [Convergence trajactory comparison between Run B and Run C]
 )
 
 == Goldstein Line Search
@@ -163,7 +163,7 @@ We run gradient descent on `oq2A` across four starting points.
 == Contour plot of trajectories
 
 #figure(
-  image("plots/contour_plot1_28427.png", width: 75%),
+  image("plots/contour_plot1_Adheesh_Trivedi_28427.png", width: 75%),
   caption: [`oq2A` with gradient descent trajactories from the four starting points.]
 )
 
@@ -230,11 +230,11 @@ Valley entry criterion: $norm(alpha_k nabla f(bold(theta)^((k))))_2 < 2 times 10
   columns: (1fr, 1fr),
   gutter: 1em,
   figure(
-    image("plots/cond_plot1_constant_28427.png", width: 100%),
+    image("plots/cond_plot2_constant_Adheesh_Trivedi_28427.png", width: 100%),
     caption: [Condition number (Constant step).]
   ),
   figure(
-    image("plots/cond_plot2_decaying_28427.png", width: 100%),
+    image("plots/cond_plot2_decaying_Adheesh_Trivedi_28427.png", width: 100%),
     caption: [Condition number (Decaying step).]
   )
 )
@@ -246,15 +246,7 @@ This may cause the algorithm to zig-zag across the valley walls.
 
 == Trajectories
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  figure(
-    image("plots/contour_plot2_constant_28427.png", width: 100%),
-    caption: [Constant step: Standard vs. Boosted.]
-  ),
-  figure(
-    image("plots/contour_plot2_decaying_28427.png", width: 100%),
-    caption: [Decaying step: Standard vs. Boosted.]
-  )
+#figure(
+  image("plots/contour_plot2_Adheesh_Trivedi_28427.png", width: 100%),
+  caption: [Constant step on left, Decaying step on right]
 )
