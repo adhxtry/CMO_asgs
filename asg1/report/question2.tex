@@ -1,0 +1,123 @@
+
+\subsection*{PART I}
+
+%%%%%%%%%%%%%%
+\subproblem{A}
+
+We run gradient descent on `oq2A` across four starting points.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+Step Rule & Initial $\boldsymbol{\theta}^{(0)}$ &
+Final $\boldsymbol{\theta}^{(K)}$ &
+Final $f(\boldsymbol{\theta}^{(K)})$ & $K$ \\
+\hline
+const $0.05$ & $[0.0, 0.0]$ & $[0.0000, 0.0000]$ & $3.453123$ & $1$ \\
+const $0.05$ & $[0.0, 2.0]$ & $[0.0000, 0.0000]$ & $3.453123$ & $105$ \\
+const $0.05$ & $[10^{-4}, 0.0]$ & $[1.3632, 0.0000]$ & $1.40 \times 10^{-12}$ & $42$ \\
+const $0.05$ & $[-10^{-4}, 0.0]$ & $[-1.3632, 0.0000]$ & $1.40 \times 10^{-12}$ & $42$ \\
+\hline
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%
+\subproblem{B}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.75\linewidth]{../plots/contour_plot1_Adheesh_Trivedi_28427.png}
+  \caption{`oq2A` with gradient descent trajactories from the four starting points}
+\end{figure}
+
+
+%%%%%%%%%%%%%%
+\subproblem{C}
+
+\begin{enumerate}[label=(\alph*)]
+    \item The \textit{origin is a saddle point}
+    ($\nabla f(0,0) = \mathbf{0}, f(0,0) = 3.453123$).
+    The hyperbolic contour structure tells
+    positive curvature along the $\theta_2$-axis and
+    negative curvature along the $\theta_1$-axis.
+    Iterate $[0, 2]$ descends along $\theta_1 = 0$
+    into $(0,0)$ and stops.
+
+    \item The function atains two minima at
+    $(\pm 1.3632, 0.0)$.
+
+    \item Perturbations of $\pm 10^{-4}$ break the saddle equilibrium.
+    This tells us that the saddle point is unstable.
+\end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%
+\subsection*{PART II}
+
+%%%%%%%%%%%%%%
+\subproblem{D}
+
+We initialize at $\boldsymbol{\theta}^{(0)} = [-3.0, 1.0]$
+with termination at $T = 5000$ or $\|\nabla f\|_2 < 10^{-6}$.
+
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+Step size rule & $\boldsymbol{\theta}^{(T)}$ &
+$f(\boldsymbol{\theta}^{(T)})$ & $T$ \\
+\hline
+Constant ($\alpha = 0.001$) & $[1.2426, 1.5204]$ & $0.038182$ & $5000$ \\
+Decaying ($\alpha_k = \frac{0.0005}{\sqrt{k+1}}$) & $[-1.0940, 1.3590]$ & $6.464319$ & $5000$ \\
+\hline
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%
+\subproblem{E}
+
+Valley entry criterion:
+$\|\alpha_k \nabla f(\boldsymbol{\theta}^{(k)})\|_2 < 2 \times 10^{-4}$.
+
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+Step size rule & Boost iter $k$ & $\boldsymbol{\theta}^{(T)}$ &
+Final $f(\boldsymbol{\theta}^{(T)})$ \\
+\hline
+Boosted Constant & $3951$ & $[1.4331, 2.0536]$ & $6.17 \times 10^{-7}$ \\
+Boosted Decaying & $951$ & $[1.1828, 1.3668]$ & $0.065986$ \\
+\hline
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%
+\subproblem{F}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.75\linewidth]
+    {../plots/cond_plot2_constant_Adheesh_Trivedi_28427.png}
+  \caption{Condition number (Constant step)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.75\linewidth]
+    {../plots/cond_plot2_decaying_Adheesh_Trivedi_28427.png}
+  \caption{Condition number (Decaying step)}
+\end{figure}
+
+I would like to mention, that video resource \cite{advlaff2019}
+helped me in getting better understanding of condition number and
+its implication on optimization and the \textbf{Problem 3},
+which involves noisy measurements.
+
+%%%%%%%%%%%%%%
+\subproblem{G}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]
+    {../plots/contour_plot2_Adheesh_Trivedi_28427.png}
+  \caption{Standard vs. Boosted for const and decaying steps}
+\end{figure}

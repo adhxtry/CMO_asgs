@@ -1,0 +1,123 @@
+
+%%%%%%%%%%%%%%
+\subproblem{A}
+
+We run gradient descent
+$x^{(k+1)} = x^{(k)} - \alpha \nabla f(x^{(k)})$ starting from
+$x^{(0)} = 0 \in \mathbb{R}^5$ with fixed step sizes $\alpha \in \{1, 0.1, 0.05, 0.01\}$.
+
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+$\alpha$ & Status & $K$ & $f(\mathbf{x}^{(K)})$ \\
+\hline
+$1.0$ & Diverged & --- & --- \\
+$0.1$ & Converged & $96$ & $2.592819$ \\
+$0.05$ & Converged & $197$ & $2.592819$ \\
+$0.01$ & Converged & $1000$ & $2.592819$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item $\alpha = 0.1$.
+
+    \item For an $L$-smooth function (follows Lipschitz inequality),
+    gradient descent converges if and only if $\alpha < 2/L$,
+    where $L$ is the Lipschitz constant.
+    Because $\alpha = 0.1$ converges while $\alpha = 1.0$ diverges,
+    the threshold satisfies:
+    $$0.1 < \frac{2}{L} \leq 1 \Rightarrow 2 \leq L < 20$$
+    Hence, the maximum eigenvalue of the Hessian across
+    the trajectory satisfies $2 \leq \lambda_{\max}(\nabla^2 f) < 20$,
+    given the function is twice differentiable.
+
+    \item The algorithm runs at an $O(1/\alpha)$ convergence rate,
+    increasing iteration counts and oracle queries.
+    In flat regions ($\|\nabla f\| \to 0$),
+    tiny step sizes can cause numerical issues,
+    such as numerical stagnation, (floating point errors down to zero).
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%
+\subproblem{B}
+
+We implement the line search with Armijo condition
+$\phi(\alpha) <= \phi(0) + c_1 \alpha \phi'(0)$ with $c_1 = 10^{-4}$,
+contraction factor $\rho = 0.5$,
+and initial step size $\alpha_{\text{init}} = 1$.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+$K$ & $f(\mathbf{x}^{(K)})$ & `oq2f` Calls & `oq2g` Calls & Step Sizes $(\alpha_0, \alpha_1, \alpha_2, \alpha_3)$ \\
+\hline
+$41$ & $2.592819$ & $235$ & $41$ & $(.0625, .25, .125, .0625)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%
+\subproblem{C}
+
+We rerun Armijo line search with $\alpha_{\text{init}} = 10^{-3}$.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+$K$ & $f(\mathbf{x}^{(K)})$ & `oq2f` Calls & `oq2g` Calls & Mean Trials \\
+\hline
+$10040$ & $2.592819$ & $30119$ & $10040$ & $0$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Why it fails?}
+\begin{itemize}
+  \item Backtracking only decreases $\alpha$. It cannot expand $\alpha$.
+  it rejects steps that are too large,
+  but never rejects steps for being too small.
+  \item Because $\alpha = 10^{-3}$ is safe already,
+  the Armijo condition holds every single time (`trials = 0`).
+  The optimizer gets trapped taking microscopic steps of length $10^{-3}$,
+  requiring $10040$ iterations to traverse the distance that Run B covers in 41 steps.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.75\linewidth]{../plots/q1_c_convergence_Adheesh_Trivedi_28427.png}
+  \caption{Convergence trajactory comparison between Run B and Run C}
+\end{figure}
+
+%%%%%%%%%%%%%%
+\subproblem{D}
+
+We implement the two-sided Goldstein line search ($c = 0.25$):
+$\phi(0) + (1 - c) \alpha \phi'(0)
+\leq \phi(\alpha) \leq \phi(0) + c \alpha \phi'(0)$
+
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+$\alpha_{\text{init}}$ & \textbf{$K$} & \textbf{$f(\mathbf{x}^{(K)})$} & \textbf{`oq2f` Calls} & \textbf{`oq2g` Calls} \\
+\hline
+$1.0$ & $33$ & $2.592819$ & $157$ & $33$ \\
+$10^{-3}$ & $44$ & $2.592819$ & $381$ & $44$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item The left inequality $\phi(0) + (1 - c) \alpha \phi'(0) \leq \phi(\alpha)$
+    enforces a lower bound on $\alpha$,
+    forcing it to increase when it is too small.
+
+    \item In Run C, Armijo accepted
+    $\alpha = 10^{-3}$ unconditionally.
+    While in Goldstein,
+    $\alpha = 10^{-3}$ violates the left inequality.
+    The algorithm rejects the tiny step and iteratively doubles
+    $\alpha \leftarrow 2\alpha$ until $\alpha$ expands sufficiently. As a result,
+    Goldstein converges in $44$ iterations instead of 10040.
+\end{enumerate}
