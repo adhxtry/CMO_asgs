@@ -1,0 +1,112 @@
+
+\begin{align*}
+\text{oq3A}(x) &= Ax \; ; & \text{oq3At}(z) &= A^T z \\
+& x \in \mathbb{R}^n & & z \in \mathbb{R}^m
+\end{align*}
+
+$\text{Image} : 1024 \times 1024 \times 3 \Rightarrow n = 3,145,728$ \\
+$\text{Output} : 256 \times 256 \times 3 \Rightarrow m = 196,608$
+
+%%%%%%%%%%%%%%
+\subproblem{A}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Not unique ; \\
+    note that $\dim(S) = \dim(\text{null}(A))$ \\
+    By rank - nullity : \\
+    $\dim(S) = n - m$
+
+    \item Computing pseudo-inverse of matrix $A$
+    requires computing inverse of $(AA^T)^{-1}$,
+    which requires $O(m^3)$ operations (intractable) and storing
+    $m \times m$ ($\sim 144\text{ GB}$ in float 32) matrix in dense formate.
+    \cite{brunton2020}
+
+    \item
+    \begin{align*}
+        f(x) &= \frac{1}{2} x^T A^T A x - y^T A x + \frac{1}{2} \|y\|_2^2 \\
+        \nabla f(x) &= A^T (Ax - y) \\
+        \nabla^2 f(x) &= A^T A
+    \end{align*}
+    $\because \nabla^2 f(x) \ge 0$ everywhere, $f(x)$ is convex
+\end{enumerate}
+
+%%%%%%%%%%%%%%
+\subproblem{B}
+
+\begin{align*}
+\nabla f(x) &= A^T (Ax - y) \\
+&= \text{oq3At}(\text{oq3A}(x) - y)
+\end{align*}
+
+\begin{enumerate}[label=(\alph*)]
+    \item $\text{oq3A} \to 1 \quad , \quad \text{oq3At} \to 0$
+    \item $\text{oq3A} \to 1 \quad , \quad \text{oq3At} \to 1$
+\end{enumerate}
+
+%%%%%%%%%%%%%%
+\subproblem{C}
+
+\begin{enumerate}[label=(\alph*)]
+    \item We need to find $\alpha$ such that :
+    \begin{align*}
+    \min \quad & f(x^{(k)} - \alpha \cdot \nabla f(x^{(k)})) \\
+    &= \frac{1}{2} \| A(x^{(k)} - \alpha \cdot \nabla f(x^{(k)})) + y \|^2 \\
+    &= \frac{1}{2} \| A \cdot x^{(k)} + y - \alpha \cdot A \cdot \nabla f(x^{(k)}) \|^2 \\
+    &= \frac{1}{2} \| f(x^{(k)}) - \alpha \cdot A \cdot \nabla f(x^{(k)}) \|^2
+    \end{align*}
+    Differentiate \& set to $0$ :
+    \begin{align*}
+    -(A \cdot \nabla f(x^{(k)}))^T \cdot (f(x^{(k)}) - \alpha A \nabla f(x^{(k)})) &= 0 \\
+    \Rightarrow \|A \cdot \nabla f(x^{(k)})\|^2 \cdot \alpha &= (A \cdot \nabla f(x^{(k)}))^T \cdot f(x^{(k)}) \\
+    &= \nabla f(x^{(k)})^T A^T \cdot f(x^{(k)}) = \|\nabla f(x^{(k)})\|^2 \\
+    \Rightarrow \alpha_k &= \frac{\|\nabla f(x^{(k)})\|^2}{\|A \cdot \nabla f(x^{(k)})\|^2}
+    \end{align*}
+
+    \item One additional call of $\text{oq3A}(\cdot)$ to compute $A \cdot \nabla f(x^{(k)})$
+
+    \item plot
+    \begin{figure}[H]
+      \centering
+      % \includegraphics[width=.75\linewidth]{../plots/...}
+      \caption{Objective trajectory $f(\mathbf{x}^{(k)})$ against iteration index $k$ (logarithmic vertical scale)}
+    \end{figure}
+\end{enumerate}
+
+%%%%%%%%%%%%%%
+\subproblem{D}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Terminal metrics for noiseless reconstruction $\hat{\mathbf{x}}$:
+    \begin{center}
+    \begin{tabular}{ccccc}
+    \hline
+    $f(\hat{\mathbf{x}})$ & $\|\mathbf{A}\hat{\mathbf{x}} - \mathbf{y}\|_2 / \|\mathbf{y}\|_2$ & $\|\hat{\mathbf{x}}\|_2$ & Iterations & Oracle Invocations (`oq3A` + `oq3At`) \\
+    \hline
+    % & & & & \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item Comparative plots (noiseless vs noisy):
+    \begin{figure}[H]
+      \centering
+      % \includegraphics[width=.75\linewidth]{../plots/...}
+      \caption{Relative measurement residual versus iteration index $k$ (logarithmic vertical scale)}
+    \end{figure}
+
+    \begin{figure}[H]
+      \centering
+      % \includegraphics[width=.75\linewidth]{../plots/...}
+      \caption{Iterate Euclidean norm $\|\mathbf{x}^{(k)}\|_2$ versus iteration index $k$}
+    \end{figure}
+
+    \item Reconstruction image checkpoints ($k \in \{1, 5, 25, 100, 400\}$):
+    \begin{figure}[H]
+      \centering
+      % \includegraphics[width=1\linewidth]{../plots/...}
+      \caption{Image reconstructions at checkpoints $k \in \{1, 5, 25, 100, 400\}$ for noiseless and noisy observations}
+    \end{figure}
+
+    \item Saved output array \texttt{CMO2026A1\_vwxyz.npy} with entries $[0]$ (noiseless $\hat{\mathbf{x}}$) and $[1]$ (noisy $k=400$ iterate).
+\end{enumerate}

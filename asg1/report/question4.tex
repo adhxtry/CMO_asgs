@@ -1,0 +1,97 @@
+Our objective function is :
+\begin{equation*}
+f_\lambda(x) := \frac{1}{2} \|Ax - y_{\text{noise}}\|_2^2 + \frac{\lambda}{2} \|x\|_2^2
+\end{equation*}
+Where $\lambda > 0$.
+
+%%%%%%%%%%%%%%
+\subproblem{A}
+
+$$\nabla^2 f_\lambda(x) = A^T A + \lambda I_n$$
+
+Now, to show that it is strongly convex . \\
+$\forall \; v \in \mathbb{R}^n$
+\begin{equation}
+v^T \nabla^2 f_\lambda(x) v = \|Av\|_2^2 + \lambda \|v\|_2^2 \ge \lambda \|v\|_2^2 \qquad - \text{\textcircled{1}}
+\end{equation}
+
+Let the infimum of eigen values of $\nabla^2 f_\lambda(x)$ be $\lambda_m$ \\
+From \textcircled{1} we can infer that $\lambda_m \ge \lambda > 0$
+
+Thus $f_\lambda(x)$ is $\lambda$-strongly convex
+
+Thus the global minima is strictly unique because of above result.
+
+In question 3, it was possible to have multiple global minima.
+
+%%%%%%%%%%%%%%
+\subproblem{B}
+
+\begin{align*}
+\nabla f_\lambda(x) &= A^T (Ax - y_{\text{noise}}) + \lambda x \\
+&= \text{oq3At}(\text{oq3A}(x) - y_{\text{noise}}) + \lambda x
+\end{align*}
+
+Set to zero :
+\begin{align*}
+A^T Ax + \lambda x &= A^T y_{\text{noise}} \\
+\Rightarrow (A^T A + \lambda I) x &= A^T y_{\text{noise}}
+\end{align*}
+
+The addition of $\lambda I$ made the matrix strictly positive definite.
+
+%%%%%%%%%%%%%%
+\subproblem{C}
+
+The reason for not computing inverse remains the same . The compexity of inverse computing algorithm is $O(m^3)$ , which is intractable for such large $m$ ($= 256 \times 256 \times 3$).
+
+%%%%%%%%%%%%%%
+\subproblem{D}
+
+We need to find $\alpha$ such that :
+\begin{align*}
+\min \quad & f_\lambda(x^{(k)} - \alpha \cdot \nabla f_\lambda(x^{(k)})) \\
+&= \frac{1}{2} \| A(x^{(k)} - \alpha \cdot \nabla f_\lambda(x^{(k)})) - y_{\text{noise}} \|^2 + \frac{\lambda}{2} \| x^{(k)} - \alpha \cdot \nabla f_\lambda(x^{(k)}) \|^2
+\end{align*}
+Let $g_k = \nabla f_\lambda(x^{(k)})$ and $r_k = Ax^{(k)} - y_{\text{noise}}$ :
+\begin{align*}
+&= \frac{1}{2} \| r_k - \alpha A g_k \|^2 + \frac{\lambda}{2} \| x^{(k)} - \alpha g_k \|^2
+\end{align*}
+Differentiate \& set to $0$ :
+\begin{align*}
+-(Ag_k)^T (r_k - \alpha A g_k) - \lambda g_k^T (x^{(k)} - \alpha g_k) &= 0 \\
+\Rightarrow (\|Ag_k\|^2 + \lambda \|g_k\|^2) \cdot \alpha &= (Ag_k)^T r_k + \lambda g_k^T x^{(k)} \\
+&= g_k^T (A^T r_k + \lambda x^{(k)}) = g_k^T \nabla f_\lambda(x^{(k)}) = \|g_k\|^2 \\
+\Rightarrow \alpha_\lambda^{(k)} &= \frac{\|\nabla f_\lambda(x^{(k)})\|^2}{\|A \cdot \nabla f_\lambda(x^{(k)})\|^2 + \lambda \|\nabla f_\lambda(x^{(k)})\|^2}
+\end{align*}
+
+The term $+\lambda \|\nabla f_\lambda(x^{(k)})\|^2$ in the denominator is new compared with Question 3, Part C. It comes from the regularisation term $\frac{\lambda}{2}\|x\|_2^2$.
+
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+$\lambda$ & $K_\lambda$ & $\|\mathbf{A}\hat{\mathbf{x}}_\lambda - \mathbf{y}_{\text{noise}}\|_2 / \|\mathbf{y}_{\text{noise}}\|_2$ & $\|\hat{\mathbf{x}}_\lambda\|_2$ \\
+\hline
+$10^{-4}$ & & & \\
+$10^{-3}$ & & & \\
+$10^{-2}$ & & & \\
+$10^{-1}$ & & & \\
+$1$       & & & \\
+$10$      & & & \\
+\hline
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%
+\subproblem{E}
+
+\begin{figure}[H]
+  \centering
+  % \includegraphics[width=.75\linewidth]{../plots/...}
+  \caption{Discrepancy $\|\mathbf{A}\hat{\mathbf{x}}_\lambda - \mathbf{y}_{\text{noise}}\|_2$ versus norm $\|\hat{\mathbf{x}}_\lambda\|_2$ on a logarithmic scale on both axes (L-curve)}
+\end{figure}
+
+%%%%%%%%%%%%%%
+\subproblem{F}
+
+Selection of optimal parameter $\lambda^*$ by visual inspection. The reconstructed estimate $\hat{\mathbf{x}}_{\lambda^*}$ is reshaped to dimensions $1024 \times 1024 \times 3$ and serialized as slice 2 of \texttt{CMO2026A1\_vwxyz.npy}.
