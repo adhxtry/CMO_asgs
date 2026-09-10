@@ -68,7 +68,7 @@ $\text{Output} : 256 \times 256 \times 3 \Rightarrow m = 196,608$
     \item plot
     \begin{figure}[H]
       \centering
-      % \includegraphics[width=.75\linewidth]{../plots/...}
+      \includegraphics[width=.75\linewidth]{../plots/q3_c_objective_Adheesh_Trivedi_28427.png}
       \caption{Objective trajectory $f(\mathbf{x}^{(k)})$ against iteration index $k$ (logarithmic vertical scale)}
     \end{figure}
 \end{enumerate}
@@ -81,32 +81,32 @@ $\text{Output} : 256 \times 256 \times 3 \Rightarrow m = 196,608$
     \begin{center}
     \begin{tabular}{ccccc}
     \hline
-    $f(\hat{\mathbf{x}})$ & $\|\mathbf{A}\hat{\mathbf{x}} - \mathbf{y}\|_2 / \|\mathbf{y}\|_2$ & $\|\hat{\mathbf{x}}\|_2$ & Iterations & Oracle Invocations (`oq3A` + `oq3At`) \\
+    $f(\hat{\mathbf{x}})$ & relative residual & $\|\hat{\mathbf{x}}\|_2$ & Iterations & Oracle calls \\
     \hline
-    % & & & & \\
+    $1.210614 \times 10^{-3}$ & $1.816379 \times 10^{-4}$ & $1084.9805$ & $400$ & $800$ \\
     \hline
     \end{tabular}
     \end{center}
 
-    \item Comparative plots (noiseless vs noisy):
+    \item Comparition plots (noiseless vs noisy):
     \begin{figure}[H]
       \centering
-      % \includegraphics[width=.75\linewidth]{../plots/...}
-      \caption{Relative measurement residual versus iteration index $k$ (logarithmic vertical scale)}
+      \includegraphics[width=.75\linewidth]{../plots/q3_d_residual_Adheesh_Trivedi_28427.png}
+      \caption{Relative measurement residual versus iteration index $k$}
     \end{figure}
 
     \begin{figure}[H]
       \centering
-      % \includegraphics[width=.75\linewidth]{../plots/...}
-      \caption{Iterate Euclidean norm $\|\mathbf{x}^{(k)}\|_2$ versus iteration index $k$}
+      \includegraphics[width=.75\linewidth]{../plots/q3_d_norm_Adheesh_Trivedi_28427.png}
+      \caption{L2 norm of $x^{(k)}$ versus iteration index $k$}
     \end{figure}
 
     \item Reconstruction image checkpoints ($k \in \{1, 5, 25, 100, 400\}$):
     \begin{figure}[H]
       \centering
-      % \includegraphics[width=1\linewidth]{../plots/...}
-      \caption{Image reconstructions at checkpoints $k \in \{1, 5, 25, 100, 400\}$ for noiseless and noisy observations}
+      \includegraphics[width=.5\linewidth]{../plots/q3_d_checkpoints_Adheesh_Trivedi_28427.png}
+      \caption{Image at $k \in \{1, 5, 25, 100, 400\}$ for noiseless and noisy observations}
     \end{figure}
 
-    \item Saved output array \texttt{CMO2026A1\_vwxyz.npy} with entries $[0]$ (noiseless $\hat{\mathbf{x}}$) and $[1]$ (noisy $k=400$ iterate).
+    \item Saved output array \texttt{CMO2026A1\_28427.npy} with entries $[0]$ (noiseless $\mathbf{x}$) and $[1]$ (noisy $k=400$ iterate).
 \end{enumerate}

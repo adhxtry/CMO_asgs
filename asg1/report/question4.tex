@@ -70,14 +70,14 @@ The term $+\lambda \|\nabla f_\lambda(x^{(k)})\|^2$ in the denominator is new co
 \begin{center}
 \begin{tabular}{cccc}
 \hline
-$\lambda$ & $K_\lambda$ & $\|\mathbf{A}\hat{\mathbf{x}}_\lambda - \mathbf{y}_{\text{noise}}\|_2 / \|\mathbf{y}_{\text{noise}}\|_2$ & $\|\hat{\mathbf{x}}_\lambda\|_2$ \\
+$\lambda$ & $K_\lambda$ & relative residual & $\|\mathbf{x}_\lambda\|_2$ \\
 \hline
-$10^{-4}$ & & & \\
-$10^{-3}$ & & & \\
-$10^{-2}$ & & & \\
-$10^{-1}$ & & & \\
-$1$       & & & \\
-$10$      & & & \\
+$10^{-4}$ & $1350$ & $1.165600 \times 10^{-2}$ & $1115.8655$ \\
+$10^{-3}$ & $185$  & $2.502734 \times 10^{-2}$ & $1072.0056$ \\
+$10^{-2}$ & $27$   & $1.405910 \times 10^{-1}$ & $934.9916$ \\
+$10^{-1}$ & $7$    & $6.160677 \times 10^{-1}$ & $416.7673$ \\
+$1$       & $4$    & $9.412768 \times 10^{-1}$ & $63.7263$ \\
+$10$      & $3$    & $9.937994 \times 10^{-1}$ & $6.7287$ \\
 \hline
 \end{tabular}
 \end{center}
@@ -87,11 +87,11 @@ $10$      & & & \\
 
 \begin{figure}[H]
   \centering
-  % \includegraphics[width=.75\linewidth]{../plots/...}
-  \caption{Discrepancy $\|\mathbf{A}\hat{\mathbf{x}}_\lambda - \mathbf{y}_{\text{noise}}\|_2$ versus norm $\|\hat{\mathbf{x}}_\lambda\|_2$ on a logarithmic scale on both axes (L-curve)}
+  \includegraphics[width=.75\linewidth]{../plots/q4_e_lcurve_Adheesh_Trivedi_28427.png}
+  \caption{Discrepancy versus norm $\|\mathbf{x}_\lambda\|_2$ on a logarithmic scale on both axes (L-curve)}
 \end{figure}
 
 %%%%%%%%%%%%%%
 \subproblem{F}
 
-Selection of optimal parameter $\lambda^*$ by visual inspection. The reconstructed estimate $\hat{\mathbf{x}}_{\lambda^*}$ is reshaped to dimensions $1024 \times 1024 \times 3$ and serialized as slice 2 of \texttt{CMO2026A1\_vwxyz.npy}.
+Selection of optimal parameter $\lambda^* = 10^{-2}$ by visual inspection of the L-curve elbow. The reconstructed estimate $\mathbf{x}_{\lambda^*}$ is reshaped to dimensions $1024 \times 1024 \times 3$ and serialized as slice 2 of \texttt{CMO2026A1\_28427.npy}.
