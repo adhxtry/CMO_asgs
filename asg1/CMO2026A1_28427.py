@@ -209,7 +209,6 @@ plt.loglog(
 plt.xlabel("Iteration $k$")
 plt.ylabel(r"$f(x^{(k)}) - f^*$")
 plt.title("1.C: Convergence comparison (Armijo condition)")
-plt.grid(True, which="both", ls="--", alpha=0.5)
 plt.legend()
 plt.tight_layout()
 plt.savefig(f"plots/q1_c_convergence_{NAME}_{ROLL_NO}.png")
@@ -381,7 +380,6 @@ for idx, x0 in enumerate(init_vectors):
     plt.scatter(traj[-1, 0], traj[-1, 1], color=colors[idx], marker="x", s=60)
 plt.xlabel(r"axis $\theta_1$")
 plt.ylabel(r"axis $\theta_2$")
-plt.grid(True, ls="--", alpha=0.5)
 plt.title(r"Q2.I.B: Gradient descent trajactories (const step $\alpha=0.05$)")
 plt.tight_layout()
 plt.legend(loc="upper right")
@@ -541,7 +539,6 @@ plt.ylabel(r"Condition number")
 plt.title("2.II.F Hessian condition number (const step size)")
 plt.yscale("log")
 plt.legend()
-plt.grid(True, which="both", ls="--", alpha=0.5)
 plt.tight_layout()
 plt.savefig(f"plots/cond_plot2_constant_{NAME}_{ROLL_NO}.png")
 plt.show()
@@ -572,7 +569,6 @@ plt.ylabel(r"Condition number")
 plt.yscale("log")
 plt.title("2.II.F Hessian condition number (decay step size)")
 plt.legend()
-plt.grid(True, which="both", ls="--", alpha=0.5)
 plt.tight_layout()
 plt.savefig(f"plots/cond_plot2_decaying_{NAME}_{ROLL_NO}.png")
 plt.show()
@@ -737,8 +733,8 @@ def grad_des_3(y: np.ndarray, num_iters: int = 400, checkpoints: tuple[int] =(1,
 
     for k in range(1, num_iters + 1):
         # since the code is slow,
-        # log every 5 iterations
-        if k % 5 == 0:
+        # log every 10 iterations
+        if k % 10 == 0:
             print(f"Iteration {k} / {num_iters}")
         # gradient
         g = At(r)
@@ -746,20 +742,16 @@ def grad_des_3(y: np.ndarray, num_iters: int = 400, checkpoints: tuple[int] =(1,
         Ag = A(g)
         g_sq = np.sum(g * g)
         Ag_sq = np.sum(Ag * Ag)
-
         # from the derivation
         # of optimizmal step size
         alpha = g_sq / Ag_sq
-
         # update x and r
         x = x - alpha * g
         r = r - alpha * Ag
-
         # store the stats
         f_val = 0.5 * np.sum(r * r)
         rel_res = np.linalg.norm(r) / norm_y
         x_norm = np.linalg.norm(x)
-
         f_hist.append(f_val)
         rel_res_hist.append(rel_res)
         norm_hist.append(x_norm)
@@ -775,20 +767,19 @@ print("\nQUESTION 3: C ===================")
 reset_calls()
 y_clean = oq3(ROLL_NO)
 x_clean, f_hist_c, res_hist_c, norm_hist_c, imgs_c = grad_des_3(y_clean, 400)
-calls_c = oracle_calls()
 
+print("---- END OF GRAD DESC ----")
 print(f"final f(x): {f_hist_c[-1]:.6e}")
 print(f"final rel res: {res_hist_c[-1]:.6e}")
 print(f"final norm: {norm_hist_c[-1]:.4f}")
-print(f"total calls: {calls_c}\n")
+print(f"total calls: {oracle_calls()}\n")
 
 # 3.c plot: objective vs k (log scale)
 plt.figure(figsize=(7, 4.5))
 plt.semilogy(range(1, len(f_hist_c) + 1), f_hist_c, color="blue", lw=1.5)
 plt.xlabel("iteration $k$")
 plt.ylabel(r"$f(x^{(k)})$")
-plt.title("3.C: objective trajectory (exact line search)")
-plt.grid(True, which="both", ls="--", alpha=0.5)
+plt.title("3.C: Gradient descent trajectory")
 plt.tight_layout()
 plt.savefig(f"plots/q3_c_objective_{NAME}_{ROLL_NO}.png")
 plt.show()
@@ -799,12 +790,12 @@ print("\nQUESTION 3: D ===================")
 reset_calls()
 y_noisy = oq4(ROLL_NO)
 x_noisy, f_hist_d, res_hist_d, norm_hist_d, imgs_d = grad_des_3(y_noisy, 400)
-calls_d = oracle_calls()
 
+print("---- END OF GRAD DESC ----")
 print(f"noisy final f(x): {f_hist_d[-1]:.6e}")
 print(f"noisy final rel res: {res_hist_d[-1]:.6e}")
 print(f"noisy final norm: {norm_hist_d[-1]:.4f}")
-print(f"noisy total calls: {calls_d}\n")
+print(f"noisy total calls: {oracle_calls()}\n")
 
 # 3.d.i relative residual plot
 plt.figure(figsize=(7, 4.5))
@@ -813,7 +804,6 @@ plt.semilogy(range(1, 401), res_hist_d, label="noisy (oq4)", color="red")
 plt.xlabel("iteration $k$")
 plt.ylabel("relative residual")
 plt.title("3.D: relative measurement residual")
-plt.grid(True, which="both", ls="--", alpha=0.5)
 plt.legend()
 plt.tight_layout()
 plt.savefig(f"plots/q3_d_residual_{NAME}_{ROLL_NO}.png")
@@ -824,9 +814,8 @@ plt.figure(figsize=(7, 4.5))
 plt.plot(range(1, 401), norm_hist_c, label="noiseless (oq3)", color="blue")
 plt.plot(range(1, 401), norm_hist_d, label="noisy (oq4)", color="red")
 plt.xlabel("iteration $k$")
-plt.ylabel(r"$\|x^{(k)}\|_2$")
+plt.ylabel(r"Euclid norm of $x^{(k)}$")
 plt.title("3.D: iterate euclidean norm")
-plt.grid(True, ls="--", alpha=0.5)
 plt.legend()
 plt.tight_layout()
 plt.savefig(f"plots/q3_d_norm_{NAME}_{ROLL_NO}.png")
@@ -834,17 +823,17 @@ plt.show()
 
 # 3.d.c checkpoints image display
 cps = [1, 5, 25, 100, 400]
-fig, axes = plt.subplots(2, 5, figsize=(15, 6))
+fig, axes = plt.subplots(5, 2, figsize=(6, 15))
 for idx, k in enumerate(cps):
     # clip for display only
-    axes[0, idx].imshow(np.clip(imgs_c[k], 0, 1))
-    axes[0, idx].set_title(f"clean k={k}")
-    axes[0, idx].axis("off")
+    axes[idx, 0].imshow(np.clip(imgs_c[k], 0, 1))
+    axes[idx, 0].set_title(f"clean k={k}")
+    axes[idx, 0].axis("off")
 
-    axes[1, idx].imshow(np.clip(imgs_d[k], 0, 1))
-    axes[1, idx].set_title(f"noisy k={k}")
-    axes[1, idx].axis("off")
-fig.suptitle("3.D: reconstruction checkpoints")
+    axes[idx, 1].imshow(np.clip(imgs_d[k], 0, 1))
+    axes[idx, 1].set_title(f"noisy k={k}")
+    axes[idx, 1].axis("off")
+fig.suptitle("3.D: reconstruction images at checkpoitns")
 fig.tight_layout()
 fig.savefig(f"plots/q3_d_checkpoints_{NAME}_{ROLL_NO}.png")
 plt.show()
@@ -855,7 +844,7 @@ plt.show()
 
 def grad_des_4(y: np.ndarray, lam: float, tol: float = 1e-4, max_iters: int = 2000):
     """
-    tikhonov regularized gradient descent with exact line search.
+    regularized gradient descent with exact line search.
 
     stopping: ||grad f_lam(x)|| <= tol
     returns:
@@ -871,19 +860,20 @@ def grad_des_4(y: np.ndarray, lam: float, tol: float = 1e-4, max_iters: int = 20
     norm_y = np.linalg.norm(y)
 
     for k in range(1, max_iters + 1):
+        # since the code is slow,
+        # log every 10 iterations
+        if k % 10 == 0:
+            print(f"Iteration {k} / {max_iters}")
         # grad = At(r) + lam * x
         g = At(r) + lam * x
         g_sq = np.sum(g * g)
-
         # convergence check
         if np.sqrt(g_sq) <= tol:
             break
-
         # line search
         Ag = A(g)
         Ag_sq = np.sum(Ag * Ag)
         alpha = g_sq / (Ag_sq + lam * g_sq)
-
         # update x and r
         x = x - alpha * g
         r = r - alpha * Ag
@@ -900,38 +890,32 @@ print("\nQUESTION 4: D ===================")
 lambda_grid = [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0]
 q4_results = {}
 
-print(f"{'lambda':<10} | {'K_lambda':<10} | {'rel_residual':<16} | {'||x||_2':<10}")
-print("-" * 55)
-
 for lam in lambda_grid:
     reset_calls()
     x_l, k_l, rel_l, res_n_l, x_n_l = grad_des_4(y_noisy, lam, tol=1e-4)
     q4_results[lam] = (x_l, k_l, rel_l, res_n_l, x_n_l)
-    print(f"{lam:<10.1e} | {k_l:<10} | {rel_l:<16.6e} | {x_n_l:<10.4f}")
+    print("---- END OF GRAD DESC ----")
+    print(f"lambda: {lam:<10.1e}")
+    print(f"\tK_lambda: {k_l:<10}, rel_residual: {rel_l:<16.6e}, ||x||_2: {x_n_l:<10.4f}")
+    print(f"\tTotal calls: {oracle_calls()}\n")
 
-# 4.e l-curve plot
+# 4.E
+
 x_norms = [q4_results[l][4] for l in lambda_grid]
 discrepancies = [q4_results[l][3] for l in lambda_grid]
 
 plt.figure(figsize=(7, 4.5))
 plt.loglog(x_norms, discrepancies, "o-", color="purple", lw=1.5)
-for i, l in enumerate(lambda_grid):
-    plt.annotate(
-        f"$\lambda={l}$",
-        (x_norms[i], discrepancies[i]),
-        textcoords="offset points",
-        xytext=(6, 4),
-        fontsize=8,
-    )
-plt.xlabel(r"solution norm $\|\hat{x}_\lambda\|_2$")
-plt.ylabel(r"discrepancy $\|A\hat{x}_\lambda - y_{noisy}\|_2$")
+plt.xlabel(r"solution norm $\|x_\lambda\|_2$")
+plt.ylabel(r"discrepancy $\|Ax_\lambda - y_{noisy}\|_2$")
 plt.title("4.E: l-curve")
-plt.grid(True, which="both", ls="--", alpha=0.5)
 plt.tight_layout()
 plt.savefig(f"plots/q4_e_lcurve_{NAME}_{ROLL_NO}.png")
 plt.show()
 
-# 4.f best lambda pick and serialization
+# 4.F
+
+# best lambda pick and serialization
 # select elbow from l-curve (typically 1e-2 or 1e-1)
 # pick minimum discrepancy above noise floor or best visual
 lam_star = 1e-2
@@ -943,5 +927,4 @@ final_out[0] = x_clean
 final_out[1] = x_noisy
 final_out[2] = x_opt
 np.save(f"CMO2026A1_{ROLL_NO}.npy", final_out)
-print(f"\nsaved CMO2026A1_{ROLL_NO}.npy with shape {final_out.shape}")
-
+print("saved numpy file!")
