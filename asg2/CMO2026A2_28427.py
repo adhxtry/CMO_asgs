@@ -232,7 +232,7 @@ T = np.zeros((10, 10))
 for i in range(10):
     for j in range(10):
         numerator = np.dot(U[i], Qu_list[j])
-        denominator = (np.sqrt(numerator) * np.sqrt(np.dot(U[j], Qu_list[j]))) + 1e-12
+        denominator = np.sqrt(np.dot(U[i], Qu_list[i])) * np.sqrt(np.dot(U[j], Qu_list[j]))
         T[i, j] = numerator / denominator
 # print max off-diagonal entry
 max_off_diag_T = 0.0
@@ -295,10 +295,9 @@ def CG_RESTART(
         alpha = - np.dot(g, u.val) / np.dot(u.val, Qu)
         x += alpha * u.val
         g = grad(x)
-        norm_ratio = np.linalg.norm(g) / norm_g0
-        norm_ratio.val = norm_ratio
-        if norm_ratio <= tol:
-            return k + 1, f(x), g, norm_ratio, True
+        norm_ratio.val = np.linalg.norm(g) / norm_g0
+        if norm_ratio.val <= tol:
+            return k + 1, f(x), g, norm_ratio.val, True
         if (k + 1) % m == 0:
             # Reset direction to steepest descent
             u.val = -g
