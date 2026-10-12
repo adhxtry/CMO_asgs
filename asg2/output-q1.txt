@@ -23,19 +23,35 @@ QUESTION 1.4: ============
 (ii) max value: 2.764690e-15
 
 QUESTION 1.5: ============
-Restarting CG with m=3:
+Restarting CG with m=3 and case D:
 	iters = 185, f(x^K) = -40.955735, norm ratio = 7.036538861871305e-07, converged = True
-Restarting CG with m=4:
+Restarting CG with m=4 and case D:
 	iters =  39, f(x^K) = -40.955735, norm ratio = 6.279818724117184e-07, converged = True
-Restarting CG with m=5:
+Restarting CG with m=5 and case D:
 	iters =  29, f(x^K) = -40.955735, norm ratio = 7.142289135925657e-07, converged = True
-Restarting CG with m=6:
+Restarting CG with m=6 and case D:
 	iters =   7, f(x^K) = -40.955735, norm ratio = 2.138446584301562e-09, converged = True
-Restarting CG with m=7:
+Restarting CG with m=7 and case D:
 	iters =   7, f(x^K) = -40.955735, norm ratio = 7.556807827170962e-12, converged = True
-Restarting CG with m=8:
+Restarting CG with m=8 and case D:
 	iters =   7, f(x^K) = -40.955735, norm ratio = 7.556807827170962e-12, converged = True
-Restarting CG with m=9:
+Restarting CG with m=9 and case D:
 	iters =   7, f(x^K) = -40.955735, norm ratio = 7.556807827170962e-12, converged = True
-Restarting CG with m=10:
+Restarting CG with m=10 and case D:
 	iters =   7, f(x^K) = -40.955735, norm ratio = 7.556807827170962e-12, converged = True
+Restarting CG with m=3 and case C:
+	iters = 1004, f(x^K) = -1.492862, norm ratio = 9.582479911891197e-07, converged = True
+Restarting CG with m=4 and case C:
+	iters = 723, f(x^K) = -1.492862, norm ratio = 9.92830729027374e-07, converged = True
+Restarting CG with m=5 and case C:
+	iters = 604, f(x^K) = -1.492862, norm ratio = 9.531673872670079e-07, converged = True
+Restarting CG with m=6 and case C:
+	iters = 521, f(x^K) = -1.492862, norm ratio = 9.397698125639557e-07, converged = True
+Restarting CG with m=7 and case C:
+	iters = 480, f(x^K) = -1.492862, norm ratio = 9.878914654662808e-07, converged = True
+Restarting CG with m=8 and case C:
+	iters = 414, f(x^K) = -1.492862, norm ratio = 8.661869878274261e-07, converged = True
+Restarting CG with m=9 and case C:
+	iters = 358, f(x^K) = -1.492862, norm ratio = 9.714992562798605e-07, converged = True
+Restarting CG with m=10 and case C:
+	iters = 314, f(x^K) = -1.492862, norm ratio = 8.804233599163653e-07, converged = True
