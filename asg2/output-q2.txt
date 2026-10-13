@@ -1,6 +1,6 @@
 
 QUESTION 2.A: ============
-Relative difference is: 4.183501578804929e-16
+Relative difference is: 5.431726266701199e-16
 
 QUESTION 2.B: ============
 tol = 1.0e-03:

@@ -1,0 +1,42 @@
+
+QUESTION 3.1(a) & 3.2: run algorithms and count calls
+Starting point: (-2.0, 2.0)
+	Newton:
+	iters: 7, converged: True, x*: [-1.088   1.1838]        , type: local minimiser
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 8, 'oq3h': 8}
+	GD:
+	iters: 4294, converged: True, x*: [-1.088   1.1838]        , type: local minimiser
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 4295, 'oq3h': 1}
+Starting point: (2.0, 2.0)
+	Newton:
+	iters: 8, converged: True, x*: [0.8789 0.7724]          , type: local minimiser
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 9, 'oq3h': 9}
+	GD:
+	iters: 5710, converged: True, x*: [0.8789 0.7724]          , type: local minimiser
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 5711, 'oq3h': 1}
+Starting point: (0.0, 1.0)
+	Newton:
+	iters: 5, converged: True, x*: [0.2091 0.0437]          , type: saddle point
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 6, 'oq3h': 6}
+	GD:
+	iters: 4460, converged: True, x*: [-1.088   1.1838]        , type: local minimiser
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 4461, 'oq3h': 1}
+Starting point: (-0.5, 1.0)
+	Newton:
+	iters: 7, converged: True, x*: [0.8789 0.7724]          , type: local minimiser
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 8, 'oq3h': 8}
+	GD:
+	iters: 4130, converged: True, x*: [-1.088   1.1838]        , type: local minimiser
+	total calls: {'oq2A': 0, 'oq2At': 0, 'oq3f': 0, 'oq3g': 4131, 'oq3h': 1}
+
+QUESTION 3.1(b): convergence error plots
+
+QUESTION 3.1(c): contour plots for newton
+
+QUESTION 3.1(d): scipy minimize check
+start pt        | method     | success  | scipy solution            | f(x*)     
+---------------------------------------------------------------------------
+(-2.0, 2.0)     | BFGS       | True     | [-1.088   1.1838]         | -4.5916e-01
+(2.0, 2.0)      | BFGS       | True     | [0.8789 0.7724]           | -6.1277e-02
+(0.0, 1.0)      | BFGS       | True     | [-1.088   1.1838]         | -4.5916e-01
+(-0.5, 1.0)     | BFGS       | True     | [-1.088   1.1838]         | -4.5916e-01

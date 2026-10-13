@@ -16,24 +16,25 @@ ROLL_NO: int = 28427
 # util base class
 class Var:
     def __init__(self, value = None):
-        self._val = value
+        self._val = value.copy() if hasattr(value, 'copy') else value
     @property
     def val(self):
         return self._val
     @val.setter
     def val(self, value):
-        self._val = value
+        self._val = value.copy() if hasattr(value, 'copy') else value
 # util class to store history of variable
 class LoggedVar(Var):
     def __init__(self, value = None):
         super().__init__(value)
-        self._history = [value] if value is not None else []
+        self._history = [self._val] if value is not None else []
     @Var.val.setter
     def val(self, value):
-        self._val = value
-        self._history.append(value)
+        v = value.copy() if hasattr(value, 'copy') else value
+        self._val = v
+        self._history.append(v)
     def history(self):
-        return self._history.copy()
+        return [h.copy() if hasattr(h, 'copy') else h for h in self._history]
 
 ##### QUESTION 1 #####
 
@@ -405,9 +406,9 @@ def GD_SOLVE(
         # check convergence
         norm_ratio.val = np.linalg.norm(r.ravel(), 2) / norm_b
         if norm_ratio.val <= tol:
-            return k+1, x.val, True
+            return k+1, np.copy(x.val), True
 
-    return max_iter, x.val, False
+    return max_iter, np.copy(x.val), False
 
 # run for tol = 1.e-3 and tol = 1.e-6
 tol_values = [1.e-3, 1.e-6]
@@ -490,14 +491,14 @@ def CG_SOLVE(
         # check convergence
         norm_ratio.val = np.linalg.norm(r.ravel(), 2) / norm_b
         if norm_ratio.val <= tol:
-            return k + 1, x.val, True
+            return k + 1, np.copy(x.val), True
         # gram scemadit update
         rs_new = np.sum(r * r)
         beta = rs_new / rs_old
         p = r + beta * p
         rs_old = rs_new
 
-    return max_iter, x.val, False
+    return max_iter, np.copy(x.val), False
 
 # ruin CG for tol = 1.e-3 and tol = 1.e-6
 for tol in tol_values:
@@ -622,3 +623,188 @@ plt.show()
 for k_check in [0, 1, 2, 3, 5, 10, 20, 50, 100, 200]:
     if k_check < len(e_M_gd):
         print(f"k = {k_check:3d}: ||e_GD||_M = {e_M_gd[k_check]:.4e}, ||e_CG||_M = {e_M_cg[k_check]:.4e}, CG <= GD: {e_M_cg[k_check] <= e_M_gd[k_check] + 1e-12}")
+
+
+##### QUESTION 3 #####
+
+# starting points
+start_pts = [
+    np.array([-2.0, 2.0]),
+    np.array([2.0, 2.0]),
+    np.array([0.0, 1.0]),
+    np.array([-0.5, 1.0])
+]
+
+# newton method step size 1
+def NEWTON_SOLVE(x0, tol=1e-8, max_iter=10000, x: Var = None):
+    """
+    newton step size 1
+    """
+    if x is None:
+        x = Var()
+    x.val = np.array(x0, dtype=float)
+    for k in range(max_iter):
+        g = oq3g(x.val)
+        if np.linalg.norm(g, 2) <= tol:
+            return k, np.copy(x.val), True
+        h = oq3h(x.val)
+        step = np.linalg.solve(h, g)
+        x.val = x.val - step
+    g = oq3g(x.val)
+    return max_iter, np.copy(x.val), np.linalg.norm(g, 2) <= tol
+
+# gd method step size 0.01
+def GD3_SOLVE(x0, lr=0.01, tol=1e-8, max_iter=10000, x: Var = None):
+    """
+    gd step size 0.01
+    """
+    if x is None:
+        x = Var()
+    x.val = np.array(x0, dtype=float)
+    for k in range(max_iter):
+        g = oq3g(x.val)
+        if np.linalg.norm(g, 2) <= tol:
+            return k, np.copy(x.val), True
+        x.val = x.val - lr * g
+    g = oq3g(x.val)
+    return max_iter, np.copy(x.val), np.linalg.norm(g, 2) <= tol
+
+# classify stationary point with hessian eigenvalues
+def classify_pt(pt):
+    h = oq3h(pt)
+    eig = np.linalg.eigvals(h)
+    if np.all(eig > 1e-6):
+        return "local minimiser"
+    elif np.all(eig < -1e-6):
+        return "local maximiser"
+    elif np.any(eig > 1e-6) and np.any(eig < -1e-6):
+        return "saddle point"
+    return "undetermined"
+
+print("\nQUESTION 3.1(a) & 3.2: run algorithms and count calls")
+
+# store runs
+newton_runs = []
+gd_runs = []
+
+for pt in start_pts:
+    pt_str = f"({pt[0]}, {pt[1]})"
+
+    # newton run
+    reset_calls()
+    x_newton_var = LoggedVar()
+    n_iter, n_x, n_conv = NEWTON_SOLVE(pt, x=x_newton_var)
+    n_type = classify_pt(n_x)
+    newton_runs.append({
+        'pt': pt,
+        'iters': n_iter,
+        'sol': n_x,
+        'conv': n_conv,
+        'calls': oracle_calls(),
+        'hist': x_newton_var.history(),
+        'type': n_type
+    })
+    print(f"Starting point: {pt_str}")
+    print("\tNewton:")
+    print(f"\titers: {n_iter}, converged: {n_conv}, x*: {np.array2string(n_x, precision=4):<25}, type: {n_type}")
+    print("\ttotal calls:", oracle_calls())
+
+    # gd run
+    reset_calls()
+    x_gd_var = LoggedVar()
+    g_iter, g_x, g_conv = GD3_SOLVE(pt, x=x_gd_var)
+    g_type = classify_pt(g_x)
+    gd_runs.append({
+        'pt': pt,
+        'iters': g_iter,
+        'sol': g_x,
+        'conv': g_conv,
+        'calls': oracle_calls(),
+        'hist': x_gd_var.history(),
+        'type': g_type
+    })
+    print("\tGD:")
+    print(f"\titers: {g_iter}, converged: {g_conv}, x*: {np.array2string(g_x, precision=4):<25}, type: {g_type}")
+    print("\ttotal calls:", oracle_calls())
+
+print("\nQUESTION 3.1(b): convergence error plots")
+
+# newton error plot
+plt.figure(figsize=(8, 5))
+for run in newton_runs:
+    hist = run['hist']
+    x_star = run['sol']
+    errs = [np.linalg.norm(xk - x_star, 2) for xk in hist]
+    errs = np.maximum(errs, 1e-16)
+    pt_label = f"({run['pt'][0]}, {run['pt'][1]})"
+    plt.semilogy(range(len(errs)), errs, marker='o', markersize=3, label=f"start {pt_label}")
+
+plt.xlabel("iteration $k$")
+plt.ylabel(r"error $\|x_k - x^*\|$")
+plt.title("Q3.1(b): newton error vs iteration")
+plt.legend()
+plt.tight_layout()
+plt.savefig(f"plots/q3_b_newton_error_{NAME}_{ROLL_NO}.png")
+plt.show()
+
+# gd error plot
+plt.figure(figsize=(8, 5))
+for run in gd_runs:
+    hist = run['hist']
+    x_star = run['sol']
+    errs = [np.linalg.norm(xk - x_star, 2) for xk in hist]
+    errs = np.maximum(errs, 1e-16)
+    pt_label = f"({run['pt'][0]}, {run['pt'][1]})"
+    plt.semilogy(range(len(errs)), errs, label=f"start {pt_label}")
+
+plt.xlabel("iteration $k$")
+plt.ylabel(r"error $\|x_k - x^*\|$")
+plt.title("Q3.1(b): gd error vs iteration")
+plt.legend()
+plt.tight_layout()
+plt.savefig(f"plots/q3_b_gd_error_{NAME}_{ROLL_NO}.png")
+plt.show()
+
+print("\nQUESTION 3.1(c): contour plots for newton")
+
+# 4 separate contour plots
+for idx, run in enumerate(newton_runs):
+    pts = np.array(run['hist'])
+    x_min, x_max = min(pts[:, 0].min(), -3.0) - 1.0, max(pts[:, 0].max(), 3.0) + 1.0
+    y_min, y_max = min(pts[:, 1].min(), -1.0) - 1.0, max(pts[:, 1].max(), 3.0) + 1.0
+
+    # grid for contour
+    gx = np.linspace(x_min, x_max, 100)
+    gy = np.linspace(y_min, y_max, 100)
+    GX, GY = np.meshgrid(gx, gy)
+    GZ = np.zeros_like(GX)
+    for i in range(GX.shape[0]):
+        for j in range(GX.shape[1]):
+            GZ[i, j] = oq3f(np.array([GX[i, j], GY[i, j]]))
+
+    plt.figure(figsize=(7, 6))
+    cs = plt.contour(GX, GY, GZ, levels=40, cmap='viridis')
+    plt.clabel(cs, inline=1, fontsize=8)
+    plt.plot(pts[:, 0], pts[:, 1], 'r.-', linewidth=1.5, markersize=6, label="newton iterates")
+    plt.plot(pts[0, 0], pts[0, 1], 'go', markersize=6, label=f"start ({run['pt'][0]}, {run['pt'][1]})")
+    plt.plot(pts[-1, 0], pts[-1, 1], 'k*', markersize=10, label=f"end ({run['sol'][0]:.2f}, {run['sol'][1]:.2f})")
+    plt.xlabel("$x_1$")
+    plt.ylabel("$x_2$")
+    plt.title(f"Q3.1(c): contour with newton path from ({run['pt'][0]}, {run['pt'][1]})")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(f"plots/q3_c_contour_pt{idx+1}_{NAME}_{ROLL_NO}.png")
+    plt.show()
+
+print("\nQUESTION 3.1(d): scipy minimize check")
+
+# scipy optimize check
+from scipy.optimize import minimize
+
+print(f"{'start pt':<15} | {'method':<10} | {'success':<8} | {'scipy solution':<25} | {'f(x*)':<10}")
+print("-" * 75)
+
+for pt in start_pts:
+    pt_str = f"({pt[0]}, {pt[1]})"
+    res = minimize(oq3f, pt, jac=oq3g, method='BFGS')
+    print(f"{pt_str:<15} | {'BFGS':<10} | {str(res.success):<8} | {np.array2string(res.x, precision=4):<25} | {res.fun:.4e}")
