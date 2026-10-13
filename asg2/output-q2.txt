@@ -1,0 +1,32 @@
+
+QUESTION 2.A: ============
+Relative difference is: 4.183501578804929e-16
+
+QUESTION 2.B: ============
+tol = 1.0e-03:
+	iters = 192, converged = True, total calls = {'oq2A': 192, 'oq2At': 192, 'oq3f': 0, 'oq3g': 0, 'oq3h': 0}
+	norm of recovered iamge = 32.923854
+tol = 1.0e-06:
+	iters = 500, converged = False, total calls = {'oq2A': 500, 'oq2At': 500, 'oq3f': 0, 'oq3g': 0, 'oq3h': 0}
+	norm of recovered iamge = 33.736026
+
+QUESTION 2.C: ============
+CG tol = 1.0e-03:
+	iters = 27, converged = True, total calls = {'oq2A': 27, 'oq2At': 27, 'oq3f': 0, 'oq3g': 0, 'oq3h': 0}
+	norm of recovered image = 33.830481
+CG tol = 1.0e-06:
+	iters = 100, converged = True, total calls = {'oq2A': 100, 'oq2At': 100, 'oq3f': 0, 'oq3g': 0, 'oq3h': 0}
+	norm of recovered image = 33.910782
+
+QUESTION 2.D: ============
+Computed x* at CG iteration k = 207 (converged: True)
+k =   0: ||e_GD||_M = 1.9805e+01, ||e_CG||_M = 1.9805e+01, CG <= GD: True
+k =   1: ||e_GD||_M = 6.8873e+00, ||e_CG||_M = 6.8873e+00, CG <= GD: True
+k =   2: ||e_GD||_M = 4.3745e+00, ||e_CG||_M = 4.0751e+00, CG <= GD: True
+k =   3: ||e_GD||_M = 3.3090e+00, ||e_CG||_M = 2.7561e+00, CG <= GD: True
+k =   5: ||e_GD||_M = 2.5490e+00, ||e_CG||_M = 1.2975e+00, CG <= GD: True
+k =  10: ||e_GD||_M = 1.7078e+00, ||e_CG||_M = 5.6857e-01, CG <= GD: True
+k =  20: ||e_GD||_M = 8.9985e-01, ||e_CG||_M = 1.6653e-01, CG <= GD: True
+k =  50: ||e_GD||_M = 4.8436e-01, ||e_CG||_M = 8.6134e-03, CG <= GD: True
+k = 100: ||e_GD||_M = 3.4376e-01, ||e_CG||_M = 1.0193e-04, CG <= GD: True
+k = 200: ||e_GD||_M = 1.8188e-01, ||e_CG||_M = 1.4444e-08, CG <= GD: True
