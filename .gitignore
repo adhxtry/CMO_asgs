@@ -2,3 +2,8 @@
 __pycache__/
 *.pyc
 *.pyo
+
+# ignore latex build directory
+**/tex_build/
+# don't ignore .pdf in tex_build
+!**/tex_build/*.pdf
