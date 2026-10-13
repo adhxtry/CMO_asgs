@@ -1,0 +1,166 @@
+\subproblem{A}
+
+\textbf{(a) Adjoint test.}
+For random arrays
+$x \in \mathbb{R}^{2 \times 150 \times 136}$ and
+$z \in \mathbb{R}^{2 \times 8 \times 150 \times 136}$
+we evaluate:
+\begin{equation}
+\frac{|(Ax)^T z - x^T (A^T z)|}{|(Ax)^T z|}
+    = \mathbf{7.0208 \times 10^{-16}}.
+\end{equation}
+This is nearly zero!
+
+\textbf{(b) We knoe $M = A^T A + \lambda I$ ($\lambda = 10^{-3}$).}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Symmetry:}
+    We have $M^T = (A^T A + \lambda I)^T
+    = A^T (A^T)^T + \lambda I = A^T A + \lambda I = M$.
+\item \textbf{PD:}
+    For non-zero $v \ne \mathbf{0}$,
+    we obtain $v^T M v = \|Av\|^2 +
+    \lambda \|v\|^2 \ge \lambda \|v\|^2 > 0$
+    because $\lambda = 10^{-3} > 0$.
+    Thus $\lambda_{\min}(M) \ge \lambda > 0$, so $M \succ 0$.
+\item \textbf{Implications for (1):}
+    Strong convexity ($\nabla^2 f(x) = M \succ 0$)
+    guarantees that our minimizer $x^*$ exists and
+    is the unique solution to our linear system
+    $Mx^* = b$ with $b = A^T y$.
+\item \textbf{Implications for CG:}
+    Since $M = M^T \succ 0$,
+    we have $p^T M p > 0$ for all $p \ne \mathbf{0}$,
+    ensuring no division by zero.
+    Conjugate Gradient is applicable and
+    guaranteed to converge to $x^*$ in at most
+    $n = 2\times150\times136= 40800$ iterations in exact arithmetic.
+\end{itemize}
+
+\vspace{0.3em}
+\subproblem{B}
+
+\textbf{Exact line search step size derivation.}
+We define the residual $r^{(k)} = b - Mx^{(k)} = -\nabla f(x^{(k)})$.
+We minimize $\phi(\alpha) = f(x^{(k)} + \alpha r^{(k)})$, we expand:
+\begin{align}
+\phi(\alpha)
+    &=
+    \frac{1}{2} (x^{(k)} + \alpha r^{(k)})^T M (x^{(k)} +
+    \alpha r^{(k)}) - b^T (x^{(k)} + \alpha r^{(k)}) +
+    \frac{1}{2}\|y\|_2^2 \nonumber \\
+    &= f(x^{(k)}) - \alpha (r^{(k)})^T r^{(k)} +
+    \frac{1}{2} \alpha^2 (r^{(k)})^T M r^{(k)}.
+\end{align}
+We set $\phi'(\alpha)
+= -(r^{(k)})^T r^{(k)} + \alpha (r^{(k)})^T M r^{(k)} = 0$,
+and find:
+\begin{equation}
+\alpha_k = \frac{\|r^{(k)}\|_2^2}{(r^{(k)})^T M r^{(k)}}.
+\end{equation}
+Since $\phi''(\alpha) = (r^{(k)})^T M r^{(k)} > 0$, $\alpha_k$ is our unique minimizer.
+
+\textbf{Gradient Descent results.}
+We evaluate $b = A^T y$ once with 1 call to
+\texttt{oq2At}.
+In each iteration,
+we evaluate $M r^{(k)} = A^T(A r^{(k)}) + \lambda r^{(k)}$
+using 1 call to \texttt{oq2A} and 1 call to \texttt{oq2At}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Gradient Descent results for accelerated MRI reconstruction.}
+\label{tab:q2_gd_results}
+\vspace{0.3em}
+\begin{tabular}{ccccc}
+\toprule
+Tolerance $\tau$ & $K$ (Iterations) & Final $\rho_K$ & \texttt{oq2A} Calls & \texttt{oq2At} Calls \\
+\midrule
+$10^{-3}$ & \textbf{192} & $9.9018 \times 10^{-4}$ & 192 & 193 \\
+$10^{-6}$ & \textbf{not reached} & $1.5470 \times 10^{-4}$ & 500 & 501 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{../plots/q2_gd_norm_ratio_tol_1.0e-06_Adheesh_Trivedi_28427.png}
+\caption{Gradient Descent relative residual $\rho_k$ vs $k$ for $k = 0, \dots, 500$ (log vertical axis).}
+\label{fig:q2_gd_plot}
+\end{figure}
+
+\vspace{0.3em}
+\subproblem{C}
+
+\textbf{Conjugate Gradient results.}
+We run our Conjugate Gradient solver on the system $Mx = b$:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Conjugate Gradient results for accelerated MRI reconstruction.}
+\label{tab:q2_cg_results}
+\vspace{0.3em}
+\begin{tabular}{ccccc}
+\toprule
+Tolerance $\tau$ & $K$ (Iterations) & Final $\rho_K$ & \texttt{oq2A} Calls & \texttt{oq2At} Calls \\
+\midrule
+$10^{-3}$ & \textbf{27}  & $7.6749 \times 10^{-4}$ & 27  & 28 \\
+$10^{-6}$ & \textbf{100} & $8.7217 \times 10^{-7}$ & 100 & 101 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{../plots/q2_c_rho_gd_vs_cg_Adheesh_Trivedi_28427.png}
+\caption{Relative residual $\rho_k$ vs $k$ for GD (blue) and CG (orange) on one set of axes (log vertical axis).}
+\label{fig:q2_rho_comparison}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../plots/q2_c_reconstructions_k25_Adheesh_Trivedi_28427.png}
+\caption{Magnitude comparison at $k = 25$. Left: Raw adjoint $\mathbf{b} = \mathbf{A}^T\mathbf{y}$. Middle: Our GD iterate $\mathbf{x}_{\text{GD}}^{(25)}$. Right: Our CG iterate $\mathbf{x}_{\text{CG}}^{(25)}$.}
+\label{fig:q2_reconstructions_k25}
+\end{figure}
+
+\textbf{CG reconstruction at $\tau = 10^{-6}$.}
+We reach convergence at $K = 100$ (Figure~\ref{fig:q2_cg_final}). We report the Euclidean norm of our reconstructed image to six significant figures:
+\begin{equation}
+\|\mathbf{x}^{(K)}\|_2 = \mathbf{33.9108}.
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{../plots/q2_cg_recovered_image_tol_1.0e-06_Adheesh_Trivedi_28427.png}
+\caption{Our Conjugate Gradient reconstruction magnitude at $\tau = 10^{-6}$ ($K = 100$).}
+\label{fig:q2_cg_final}
+\end{figure}
+
+\vspace{0.3em}
+\subproblem{D}
+
+\textbf{(a) Comparison of $\|\mathbf{e}^{(k)}_{\text{CG}}\|_{\mathbf{M}}$ and $\|\mathbf{e}^{(k)}_{\text{GD}}\|_{\mathbf{M}}$.}
+\begin{proposition}
+For all $k \ge 0$, $\|\mathbf{e}^{(k)}_{\text{CG}}\|_{\mathbf{M}} \le \|\mathbf{e}^{(k)}_{\text{GD}}\|_{\mathbf{M}}$.
+\end{proposition}
+\begin{proof}
+Both our methods start at $\mathbf{x}^{(0)} = \mathbf{0}$, generating iterates within our Krylov subspace $\mathcal{K}_k(\mathbf{M}, \mathbf{b}) = \operatorname{span}\{\mathbf{b}, \mathbf{M}\mathbf{b}, \dots, \mathbf{M}^{k-1}\mathbf{b}\}$. Hence $\mathbf{x}^{(k)}_{\text{GD}} \in \mathcal{K}_k(\mathbf{M}, \mathbf{b})$. By the variational optimality of Conjugate Gradient, our iterate $\mathbf{x}^{(k)}_{\text{CG}}$ minimizes the error in the $\mathbf{M}$-energy norm over $\mathcal{K}_k(\mathbf{M}, \mathbf{b})$:
+\begin{equation}
+\|\mathbf{e}^{(k)}_{\text{CG}}\|_{\mathbf{M}} = \min_{\mathbf{x} \in \mathcal{K}_k(\mathbf{M}, \mathbf{b})} \|\mathbf{x} - \mathbf{x}^*\|_{\mathbf{M}} \le \|\mathbf{x}^{(k)}_{\text{GD}} - \mathbf{x}^*\|_{\mathbf{M}} = \|\mathbf{e}^{(k)}_{\text{GD}}\|_{\mathbf{M}}.
+\end{equation}
+Equality holds for $k \le 1$; for $k \ge 2$, the inequality is strict because our GD search directions are not $\mathbf{M}$-conjugate.
+\end{proof}
+
+\textbf{(b) Energy norm plot and verification.}
+Taking $\mathbf{x}^* = \mathbf{x}^{(207)}_{\text{CG}}$ ($\rho_{207} < 10^{-10}$), we plot $\|\mathbf{e}^{(k)}_{\text{GD}}\|_{\mathbf{M}}$ and $\|\mathbf{e}^{(k)}_{\text{CG}}\|_{\mathbf{M}}$ in Figure~\ref{fig:q2_energy_norm} for $k = 0, \dots, 500$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{../plots/q2_d_energy_norm_error_Adheesh_Trivedi_28427.png}
+\caption{Energy-norm error $\|\mathbf{e}^{(k)}\|_{\mathbf{M}}$ vs $k$ for GD and CG for $k = 0, \dots, 500$.}
+\label{fig:q2_energy_norm}
+\end{figure}
+
+Our plot agrees with (a): we have $\|\mathbf{e}^{(k)}_{\text{CG}}\|_{\mathbf{M}} = \|\mathbf{e}^{(k)}_{\text{GD}}\|_{\mathbf{M}}$ for $k \le 1$, and $\|\mathbf{e}^{(k)}_{\text{CG}}\|_{\mathbf{M}} < \|\mathbf{e}^{(k)}_{\text{GD}}\|_{\mathbf{M}}$ strictly for all $k \ge 2$.

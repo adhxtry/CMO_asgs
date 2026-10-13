@@ -20,11 +20,15 @@
 % \usepackage[abbrvbib, preprint]{jmlr2e}
 
 \usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
 
 % Definitions of handy macros can go here
-
-\newcommand{\dataset}{{\cal D}}
-\newcommand{\fracpartial}[2]{\frac{\partial #1}{\partial  #2}}
+\newcommand{\subproblem}[1]{\subsubsection*{Sub-Problem \textbf{#1}}}
 
 % Heading arguments are {volume}{year}{pages}{date submitted}{date published}{paper id}{author-full-names}
 
@@ -33,22 +37,33 @@
 
 \begin{document}
 
-\title{CMO Assignment 0}
+\title{CMO Assignment 2}
 
-\author{\name Your Name \email name@iisc.ac.in \\
-       \addr 5 digit SR number}
+\author{\name Adheesh Trivedi
+        \email adheeshtriv1@iisc.ac.in \\
+        \addr 28427}
 
 \maketitle
 
+% Citing in text: in \citet{Fletcher2000,Luenberger1984}.
+% Citing in parenthesis: \citep{Nesterov2004,Nocedal2006}.
+
 \section*{Question 1}
 
-Citing in text: in \citet{Fletcher2000,Luenberger1984}.
+\input{question1}
+\newpage
 
 \section*{Question 2}
 
-Citing in parenthesis: \citep{Nesterov2004,Nocedal2006}.
+\input{question2}
+\newpage
 
-\vskip 0.2in
+\section*{Question 3}
+
+\input{question3}
+\newpage
+
+% \vskip 0.2in
 \bibliography{refs}
 
 \end{document}

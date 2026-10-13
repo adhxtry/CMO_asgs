@@ -1,0 +1,157 @@
+% Question 3: Newton's Method and Gradient Descent
+% Student: Adheesh Trivedi (SR No: 28427)
+
+\textbf{Implementation.}
+We implemented our optimization solvers \texttt{solve\_newton} and \texttt{solve\_gd} in \texttt{CMO2026A2\_28427.py}.
+
+\subproblem{1}
+
+\textbf{(a) Oracle call table.}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Total oracle calls for each method and starting point.}
+\label{tab:q3_oracle_summary}
+\vspace{0.3em}
+\begin{tabular}{llccccccc}
+\toprule
+$x_0$ & Method & $K$ & Limit $x^*$ & $\|\nabla f\|_2$ & \texttt{f} & \texttt{g} & \texttt{h} & Total \\
+\midrule
+$(-2, 2)$   & Newton & 7    & $(-1.088, 1.184)$ & $1.01 \times 10^{-10}$ & 0 & 8    & 7 & \textbf{15} \\
+            & GD     & 4294 & $(-1.088, 1.184)$ & $9.98 \times 10^{-9}$  & 0 & 4295 & 0 & \textbf{4295} \\
+\midrule
+$(2, 2)$    & Newton & 8    & $(0.879, 0.772)$  & $1.90 \times 10^{-10}$ & 0 & 9    & 8 & \textbf{17} \\
+            & GD     & 5710 & $(0.879, 0.772)$  & $1.00 \times 10^{-8}$  & 0 & 5711 & 0 & \textbf{5711} \\
+\midrule
+$(0, 1)$    & Newton & 5    & $(0.209, 0.044)$  & $9.09 \times 10^{-10}$ & 0 & 6    & 5 & \textbf{11} \\
+            & GD     & 4460 & $(-1.088, 1.184)$ & $9.99 \times 10^{-9}$  & 0 & 4461 & 0 & \textbf{4461} \\
+\midrule
+$(-0.5, 1)$ & Newton & 7    & $(0.879, 0.772)$  & $1.05 \times 10^{-15}$ & 0 & 8    & 7 & \textbf{15} \\
+            & GD     & 4130 & $(-1.088, 1.184)$ & $9.97 \times 10^{-9}$  & 0 & 4131 & 0 & \textbf{4131} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{(b) Error convergence plots.}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../plots/q3_b_newton_error_Adheesh_Trivedi_28427.png}
+\caption{Newton error $\|x_k - x^*\|_2$ vs $k$.}
+\label{fig:q3_newton_error}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../plots/q3_b_gd_error_Adheesh_Trivedi_28427.png}
+\caption{GD error $\|x_k - x^*\|_2$ vs $k$.}
+\label{fig:q3_gd_error}
+\end{minipage}
+\end{figure}
+
+\textbf{(c) Contour plots with Newton iterates overlaid.}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.44\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../plots/q3_c_contour_pt1_Adheesh_Trivedi_28427.png}
+\caption*{(i) $x_0^{(1)} = (-2, 2)$}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.44\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../plots/q3_c_contour_pt2_Adheesh_Trivedi_28427.png}
+\caption*{(ii) $x_0^{(2)} = (2, 2)$}
+\end{minipage}
+
+\vspace{0.2cm}
+
+\begin{minipage}[b]{0.44\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../plots/q3_c_contour_pt3_Adheesh_Trivedi_28427.png}
+\caption*{(iii) $x_0^{(3)} = (0, 1)$}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.44\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../plots/q3_c_contour_pt4_Adheesh_Trivedi_28427.png}
+\caption*{(iv) $x_0^{(4)} = (-0.5, 1)$}
+\end{minipage}
+\caption{Contour plots of $f(x, y)$ with our Newton iterates overlaid.}
+\label{fig:q3_contours}
+\end{figure}
+
+\textbf{(d) Standard library check (\texttt{scipy.optimize.minimize}).}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison with \texttt{scipy.optimize.minimize} solvers.}
+\label{tab:q3_scipy_summary}
+\vspace{0.3em}
+\begin{tabular}{llcccl}
+\toprule
+$x_0$ & Method & Solution $x^*$ & $f(x^*)$ & Iters / Evals & Destination \\
+\midrule
+$(-2, 2)$   & BFGS        & $(-1.088, 1.184)$ & $-0.459$ & 12 / 13  & Global Min \\
+            & L-BFGS-B    & $(-1.088, 1.184)$ & $-0.459$ & 15 / 16  & Global Min \\
+            & Nelder-Mead & $(-1.088, 1.184)$ & $-0.459$ & 75 / 144 & Global Min \\
+\midrule
+$(2, 2)$    & BFGS        & $(0.879, 0.772)$  & $-0.061$ & 13 / 14  & Local Min \\
+            & L-BFGS-B    & $(0.879, 0.772)$  & $-0.061$ & 17 / 18  & Local Min \\
+            & Nelder-Mead & $(0.879, 0.772)$  & $-0.061$ & 80 / 152 & Local Min \\
+\midrule
+$(0, 1)$    & BFGS        & $(-1.088, 1.184)$ & $-0.459$ & 12 / 18  & Global Min \\
+            & L-BFGS-B    & $(-1.088, 1.184)$ & $-0.459$ & 12 / 16  & Global Min \\
+            & Nelder-Mead & $(-1.088, 1.184)$ & $-0.459$ & 122 / 236& Global Min \\
+\midrule
+$(-0.5, 1)$ & BFGS        & $(-1.088, 1.184)$ & $-0.459$ & 10 / 13  & Global Min \\
+            & L-BFGS-B    & $(-1.088, 1.184)$ & $-0.459$ & 9 / 12   & Global Min \\
+            & Nelder-Mead & $(-1.088, 1.184)$ & $-0.459$ & 74 / 143 & Global Min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subproblem{2}
+
+\textbf{Classification of convergence destinations.}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Classification of limit points for each method and starting point.}
+\label{tab:q3_outcome_comparison}
+\vspace{0.3em}
+\begin{tabular}{lccc}
+\toprule
+Starting Point $x_0$ & Pure Newton & Gradient Descent & BFGS \\
+\midrule
+$(-2.0, 2.0)$ & Global Min & Global Min & Global Min \\
+$(2.0, 2.0)$  & Local Min  & Local Min  & Local Min \\
+$(0.0, 1.0)$  & \textbf{Saddle Point} & Global Min & Global Min \\
+$(-0.5, 1.0)$ & Local Min  & Global Min & Global Min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The important of starting point in newton's methos}
+Newton's method solves $\nabla f(x) = \mathbf{0}$,
+it does not minimize $f$ directly.
+It takes unit steps $\alpha = 1$ without any line search,
+so it steps toward whatever stationary point
+the local quadratic model predicts, even if it is a saddle.
+At $(0, 1)$ the Hessian has negative curvature,
+the step ascends along that direction and
+falls straight into the saddle point.
+At $(-0.5, 1)$ the Hessian is nearly singular,
+the step blows up and leaps over the barrier into the right basin,
+landing in the wrong local minimum.
+Gradient descent and BFGS avoid this because they enforce descent,
+so without safeguards Newton's destination depends entirely
+on where it starts.

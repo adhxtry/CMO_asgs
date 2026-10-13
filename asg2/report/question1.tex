@@ -1,0 +1,152 @@
+\subproblem{1}
+
+For $u^k \neq \mathbf{0}$,
+we define $g(\alpha) = f(x^k + \alpha u^k)$:
+\begin{align}
+g(\alpha)
+    &=
+    \frac{1}{2}(x^k + \alpha u^k)^\top Q(x^k + \alpha u^k) -
+    b^\top (x^k + \alpha u^k) \nonumber \\
+    &=
+    f(x^k) + \alpha \nabla f(x^k)^\top u^k +
+    \frac{1}{2} \alpha^2 (u^k)^\top Q u^k,
+\end{align}
+where we used the symmetry $Q = Q^\top$.
+Differentiating with respect to $\alpha$, we obtain:
+\begin{equation}
+g'(\alpha) = \nabla f(x^k)^\top u^k + \alpha (u^k)^\top Q u^k, \qquad g''(\alpha) = (u^k)^\top Q u^k.
+\end{equation}
+Because $Q \succ 0$ and $u^k \neq \mathbf{0}$,
+we have $g''(\alpha) > 0$. Setting $g'(\alpha) = 0$,
+we find the unique minimizer:
+\begin{equation}
+\alpha_k = -\frac{\nabla f(x^k)^\top u^k}{(u^k)^\top Q u^k}.
+\end{equation}
+
+\subproblem{2}
+
+We implemented \texttt{SD\_SOLVE} and \texttt{CG\_SOLVE} in
+\texttt{CMO2026A2\_28427.py}.
+We initialize both algorithms at $x^0 = \mathbf{0}$ and
+terminate when $\|g_k\|_2 \le 10^{-6}\|g_0\|_2$ or
+after $10000$ iterations, whichever happened first.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Table for for SD and CG (SR No.~28427).}
+\vspace{0.3em}
+\begin{tabular}{cclcccc}
+\toprule
+Case & $\kappa(Q)$ & Eigenvalue Structure & SD Iters & SD $f(x^K)$ & CG Iters & CG $f(x^K)$ \\
+\midrule
+A & $1.0$   & Spherical ($\lambda_i = 5.0$)      & 1    & $-8.513709$  & 1  & $-8.513709$ \\
+B & $10.0$  & 4 distinct: $\{1, 3, 7, 10\}$      & 67   & $-18.450401$ & 4  & $-18.450401$ \\
+C & $500.0$ & Uniform over $[1, 500]$            & 3089 & $-1.492862$  & 50 & $-1.492862$ \\
+D & $500.0$ & 95 near 1 + 5 outliers             & 3342 & $-40.955735$ & 7  & $-40.955735$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3em}
+\subproblem{3}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{
+    ../plots/q1_plot1_cg_all_cases_Adheesh_Trivedi_28427.png
+}
+\caption{
+    Plot 1: Relative norm ratios $\|g_k\| / \|g_0\|$ vs
+    $k$ for CG on Cases A to D.}
+\label{fig:q1_plot1}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{
+    ../plots/q1_plot2_cgsd_case_c_Adheesh_Trivedi_28427.png
+}
+\caption{
+    Plot 2: Relative residual $\|g_k\| / \|g_0\|$ vs
+    $k$ for CG and SD on Case C.
+}
+\label{fig:q1_plot2}
+\end{minipage}
+\end{figure}
+
+\vspace{0.3em}
+\subproblem{4}
+
+We implemented the direction-conjugacy and gradient-orthogonality verification routines in \texttt{CMO2026A2\_28427.py}.
+
+From our run on Case C:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Largest abs off-diagonal entry of $T$: $\max_{i \ne j} |T_{ij}| = 4.458891 \times 10^{-15}$.
+\item $\max_{0 \le i \le 9}
+    \frac{|(u^i)^\top g_{10}|}{\|u^i\|_2 \|g_{10}\|_2}
+    = 3.367095 \times 10^{-15}$.
+\end{itemize}
+
+Our results confirm that our computed search directions $\{u^0, \dots, u^9\}$ are mutually $Q$-conjugate, and the gradient $g_{10}$ is orthogonal to our Krylov search subspace $\mathcal{K}_{10}(Q, g_0) = \operatorname{span}\{u^0, \dots, u^9\}$.
+
+\vspace{0.3em}
+\subproblem{5}
+
+We implemented \texttt{CG\_RESTART} in \texttt{CMO2026A2\_28427.py}. We reset our search direction to $u^{k+1} = -g_{k+1}$ whenever $m \mid (k+1)$, while keeping the current iterate $x^{k+1}$.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Restarted CG on Case D for period $m = 3, \dots, 10$ (SR No.~28427).}
+\label{tab:q1_restart}
+\vspace{0.3em}
+\begin{tabular}{ccccccccc}
+\toprule
+$m$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+Total Iterations & 185 & 39 & 29 & 7 & 7 & 7 & 7 & 7 \\
+Final $f(x^K)$ & $-40.96$ & $-40.96$ & $-40.96$ & $-40.96$ & $-40.96$ & $-40.96$ & $-40.96$ & $-40.96$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{../plots/q1_restarted_cg_case_d_Adheesh_Trivedi_28427.png}
+\caption{Total iterations vs restart period $m$ on Case D.}
+\label{fig:q1_plot_restart}
+\end{figure}
+
+\textbf{Observations and explanation.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item We observe that iterations drop sharply from 185 at
+    $m = 3$ and 29 at $m = 5$ down to 7 at $m = 6$,
+    and level off at 7 for all $m \ge 6$.
+\item In Case D, we have 5 outlier eigenvalues
+    $\{100, 200, 300, 400, 500\}$ and 95 eigenvalues clustered in
+    $[1.00, 1.02]$.
+    CG needs 5 conjugate directions (5 iterations)
+    to place roots at the 5 outliers and
+    eliminate error in those eigenspaces.
+    The remaining clustered error subspace has
+    which contracts to tolerance in 2 consiquent steps.
+\item When we reset before 5 steps,
+    we discard our memory before clearing all 5 outliers,
+    allowing outlier error components to spill across resets and
+    degrading convergence (for eg. 185 iterations for $m = 3$).
+\item \textbf{Convergence on C vs D:}
+    Both matrices share $\kappa = 500$.
+    On Case C, eigenvalues are uniformly distributed across $[1, 500]$,
+    so out CG solver cannot isolate roots and follows
+    the continus Chebyshev bound (50 iterations).
+    On Case D, eigenvalues are clustered with isolated outliers,
+    enabling superlinear convergence (7 iterations).
+    $\kappa$ alone only determines the worst-case bound.
+    eigenvalue clustering governs our actual CG convergence.
+\end{itemize}
+
+The last point can also be expalined by the "polynomial minimization"
+perspective of CG given in class.
