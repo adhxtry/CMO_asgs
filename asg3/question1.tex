@@ -1,0 +1,276 @@
+We have:
+
+\[
+    f_\lambda(x) =
+        \frac{1}{2} \| Ax - y \|^2 + \frac{\lambda}{2} \| x \|^2
+\]
+
+Gradient of $f_\lambda(x)$ w.r.t. $x$ is:
+
+\[
+    \nabla f_\lambda(x) = A^T(Ax - y) + \lambda x
+\]
+
+Constraint problem $\mathrm{P}_\lambda$ is given by:
+
+\begin{align*}
+    (\mathrm{P}_\lambda) \quad & \min_{x \in \mathcal{C}} f_\lambda(x)
+\end{align*}
+
+And $\mathcal{C} = \{ x \mid 0 \leq x \leq 1 \}$
+
+
+%%%%%%
+\subproblem{A}
+
+%%%
+\textbf{(a)} \textbf{To show:} $\mathcal{C}$ is convex and
+projection $\left[ P_\mathcal{C}(z) \right]_i = \min(1, \max(0, z_i))$.
+
+\begin{proof}
+\begin{itemize}
+    \item Consider $x_1, x_2 \in \mathcal{C}$ and $l \in [0, 1]$. Then:
+        \[
+            0 \leq x_1 \leq 1, \quad 0 \leq x_2 \leq 1
+        \]
+        Now, for the point $l x_1 + (1 - l) x_2$, we have:
+        \[
+            0 \leq l x_1 + (1 - l) x_2 \leq 1
+        \]
+        This shows that $\mathcal{C}$ is convex.
+
+    \item We use lagrage multiplier method to find projection map.
+        \begin{align*}
+            \min_{x} & \quad \frac{1}{2} \| x - z \|^2 \\
+            \text{s.t.} & \quad 0 \leq x_i \leq 1 \quad \forall i
+        \end{align*}
+        Lagrangian is given by:
+        \[
+            L(x, \lambda, \mu) =
+                \frac{1}{2} \| x - z \|^2 + \sum_i \lambda_i (x_i - 1) - \sum_i \mu_i x_i
+        \]
+        KKT conditions are:
+        \begin{align*}
+            \nabla_x L(x, \lambda, \mu) & = 0 \\
+            \lambda_i (x_i - 1) & = 0 \\
+            \mu_i x_i & = 0 \\
+            \lambda_i, \mu_i & \geq 0 \\
+            0 \leq x_i & \leq 1
+        \end{align*}
+        We can show that setting $x_i^* = 1$ for $z_i > 1$,
+        $x_i^* = 0$ for $z_i < 0$ and $x_i^* = z_i$ for $0 \leq z_i \leq 1$,
+        gives the KKT point. Hence the projection map formula claimed follows.
+\end{itemize}
+\end{proof}
+
+%%%
+\textbf{(b)}
+
+\begin{proof}
+    Using the property (F1) and (F2), we get:
+    \begin{align*}
+        \bar{x} = P_\mathcal{C}(\bar{x} - \alpha \nabla f(\bar{x}))
+        & \iff
+        ((\bar{x} - \alpha \nabla f(\bar{x})) - \bar{x})^T (x - \bar{x}) \le 0
+        \quad \forall x \in \mathcal{C} \\
+        & \iff
+        \alpha \nabla f(\bar{x})^T (x - \bar{x}) \ge 0
+        \quad \forall x \in \mathcal{C} \\
+        & \iff
+        \nabla f(\bar{x})^T (x - \bar{x}) \ge 0
+        \quad \forall x \in \mathcal{C} & \text{(since $\alpha > 0$)} \\
+        & \iff
+        \bar{x} = \arg\min_{x \in \mathcal{C}} f(x)
+    \end{align*}
+\end{proof}
+
+%%%
+\textbf{(c)}
+
+The component wise conditions for gradients are:
+\begin{itemize}
+    \item For $x_i = 0$, $g_i \ge 0$
+    \item For $x_i = 1$, $g_i \le 0$
+    \item For $0 < x_i < 1$, $g_i = 0$
+\end{itemize}
+
+\textbf{To show:} $\rho = 0 \iff \bar{x}$ solves $\mathrm{P}_\lambda$.
+\begin{proof}
+    \[
+        \rho(\bar{x}) = 0 \iff
+        \bar{x} = P_{\mathcal{C}}(\bar{x} - \nabla f_\lambda(\bar{x}))
+    \]
+    By part (b) this holds iff $\bar{x} = \arg\min_{x \in \mathcal{C}} f(x)$
+\end{proof}
+
+
+%%%%%%
+\subproblem{B}
+
+%%%
+\textbf{(a)} \textbf{To show:} $\nabla f_\lambda(x)$ is Lipschitz continuous
+with constant $1 + \lambda$.
+
+\begin{proof}
+    \[
+        \| \nabla f_\lambda(x) - \nabla f_\lambda(y) \|
+        = \| A^T(Ax - Ay) + \lambda (x - y) \|
+        = \| (A^T A + \lambda I)(x - y) \|
+    \]
+    \[
+        \| (A^T A + \lambda I)(x - y) \|
+        \le \| A^T A + \lambda I \| \| x - y \|
+    \]
+    Using traingial inequality and $\| A \| = 1$, we have:
+    \[
+        \| A^T A + \lambda I \| \le \| A^T A \| + \| \lambda I \|
+        = 1 + \lambda
+    \]
+\end{proof}
+
+%%%
+\textbf{(b)}
+\begin{itemize}
+    \item K =
+    \item oq1A =  ; oq1At =
+    \item $f_\lambda(x_B) = $
+\end{itemize}
+%% TODO: Add the two plots for residual and number of active constraints.
+
+%%%
+\textbf{(c)} Since unconstrained problem:
+$$\nabla f_\lambda(x) = A^T(Ax - y) + \lambda x = 0$$
+$$\implies \quad (A^T A + \lambda I) x = A^T y$$
+Thus we have $M = A^T A + \lambda I$ and $c = A^T y$. \\
+It's trivial that $M = M^T$. \\
+Also, $v^T M v = \|Av\|^2 + \lambda \|v\|^2 \ge \lambda \|v\|^2$. \\
+Thus, $M$ is symmetric PD.
+
+\begin{itemize}
+    \item $f_\lambda(x_T) =$
+    \item $f_\lambda(x_C) =$
+    \item $f_\lambda(x_B) =$
+\end{itemize}
+%%% TODO: Add values above
+
+\textbf{(d)} Since $\mathcal{C} \subset \mathrm{R}^n$ the relation
+$f_\lambda(\hat{x}) \le f_\lambda(x)$ holds for all $x \in \mathcal{C}$.
+The emperical values follow the same.
+
+\textbf{(e)} NO! $x_B$ achieves strictly lower objective than $x_C$.
+Since both are in $\mathcal{C}$, $x_C$
+is definitely not the minimizer of $f_\lambda$.
+
+\textbf{(f)}
+%%% TODO: Add the side-by-side subplots for y, x_B, x_C, x_T
+
+
+%%%%%%
+\subproblem{C}
+
+\textbf{(a)} Lagarange function is given by:
+\[
+    L(x, u, v) =
+        f_\lambda(x) - \sum_i u_i x_i + \sum_i v_i (x_i - 1)
+\]
+KKT Conditions are:
+\begin{itemize}
+    \item $\nabla_x L(x, u, v) = 0$
+    \item $u_i x_i = v_i (x_i - 1) = 0$
+    \item $u_i, v_i \ge 0$
+    \item $0 \le x_i \le 1$
+\end{itemize}
+
+Every point that satisfies KKT conditions is a solution of $\mathbb{P}_\lambda$,
+since $f_\lambda$ and $\mathcal{C}$ is convex, KKT is sufficient.
+The solution is unique since $f_\lambda$ is strictly convex.
+
+\textbf{(b)}
+%%% TODO: add the 6 values
+\begin{itemize}
+    \item
+\end{itemize}
+No KKT conditions are violeted, within the margin of floating point error.
+
+\textbf{(c)}
+%%% TODO: add the 6 values
+\begin{itemize}
+    \item
+\end{itemize}
+Total values violeted are \_, with \_ from F, \_ from L and \_ from U.
+
+
+%%%%%%
+\subproblem{D}
+
+\textbf{(a)} The lagarange is:
+\[
+    L(x, \mu) = \frac{1}{2} \left(
+        \|x\|^2 + \mu^T \left( \|Ax - y\| - \delta^2 \right)
+    \right)
+\]
+
+\textbf{To show:} $q(\mu) = \min_x L(x, \mu)$ is concave in $\mu$.
+\begin{proof}
+    Note that:
+    \begin{align*}
+        && L(x, t \mu_1 + (1 - t) \mu_2)
+        & = t L(x, \mu_1) + (1 - t) L(x, \mu_2) \\
+        \implies && \min \left( t L(x, \mu_1) + (1 - t) L(x, \mu_2) \right)
+        & \ge
+        t \min L(x, \mu_1) + (1 - t) \min L(x, \mu_2) \\
+        \implies && q(t \mu_1 + (1 - t) \mu_2)
+        & \ge
+        t q(\mu_1) + (1 - t) q(\mu_2)
+    \end{align*}
+\end{proof}
+For $\mu > 0$ and $\lambda = 1/\mu$, we have:
+\begin{align*}
+    && L(x, \mu) & = \mu \left(
+        \frac{1}{2\mu}\|x\|^2 + \frac{1}{2}\|Ax - y\|^2
+    \right) - \frac{\mu}{2}\delta^2 \\
+    && & = \mu \left( f_\lambda(x) - \frac{1}{2}\delta^2 \right) \\
+    \implies && q(\mu) & = \min_x L(x, \mu) \\
+    && & = \mu \left( f_\lambda(x_\lambda) - \frac{1}{2}\delta^2 \right) \\
+\end{align*}
+
+%%% TODO: Put the value here
+\textbf{(b)} $\|Ax_B - y\|/\delta = $.
+Yes! Because of \textit{slater's condition},
+strong duality hold (\cite{slater_condition_wikipedia}).
+Here slater's condition is satisfied since new problem is convex
+and $x_B \in \mathcal{C}$ and $\|Ax_B - y\| < \delta$ (strictly feasible).
+
+\textbf{(c)} \textbf{To show:} $\exists \mu^* > 0$ which maximizes $q(\mu)$.
+\begin{proof}
+    Since $q(\mu)$ is strongly concave,
+    it has a unique maximum at some $\mu^* >= 0$.\\
+    Now, we know that $q(0) = 0$ and $q(\mu) \to -\infty$
+    as $\mu \to \infty$.\\
+    For strict positivity of $\mu^*$, we know that strong duality holds.
+    Hence, $q(\mu^*) = d^* = p^*$.\\
+    It suffice to show that $p^* > 0$.
+    Which follows because we know that $p^* \neq 0$ since $\|y\| > \delta$.
+\end{proof}
+\textbf{To show:} $x_{1/\mu^*}$ solves ($Q$) and $r(1/\mu^*) = \delta$.
+\begin{proof}
+    We use complement slackness at $\mu^* > 0$.
+    \begin{align*}
+        && \mu^* (\frac{1}{2}\|Ax_{1/\mu^*} - y\|^2 - \frac{1}{2}\delta^2) & = 0 \\
+        \implies && r(1/\mu^*) = \|Ax_{1/\mu^*} - y\| & = \delta
+    \end{align*}
+    Since $x_{1/\mu^*}$ minimizes $\mathcal{L}(x, \mu^*)$ over
+    $\mathcal{C}$ and is primal feasible with zero duality gap,
+    $x_{1/\mu^*}$ solves ($Q$).
+\end{proof}
+
+\textbf{(d)}
+%%% TODO: Add the two plots and report all values
+
+\textbf{(e)}
+\begin{itemize}
+    \item Bangalore
+    \item Tata institute
+    \item Chiranjib Bhattacharyya
+    \item Adit Vishnu and Gouri Shanker
+\end{itemize}
