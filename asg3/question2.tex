@@ -1,0 +1,159 @@
+%%%%%%
+\subproblem{A}
+
+\textbf{(a)} The Lagrangian is
+\[
+    L(w,b,\alpha) =
+    \frac{1}{2}\|w\|^2 - \sum_i \alpha_i\left(
+        y_i(w^T\phi(x_i)-b)-1
+    \right)
+\]
+Using stationarity on $w$ and $b$ ($\nabla_w L = \nabla_b L = 0$)
+\[
+    w =
+        \sum_i \alpha_i y_i\phi(x_i),
+    \qquad
+        \sum_i \alpha_i y_i = 0
+\]
+We now substitute these to $L$ to get the dual function
+\[
+    \max_{\alpha\geq 0}
+        \sum_i\alpha_i -
+        \frac{1}{2} \sum_{i,j}
+            \alpha_i\alpha_j y_i y_j
+            K(x_i,x_j);
+        \qquad y^T\alpha=0
+\]
+We use $Q_{ij}=y_i y_j K_{ij}$. The primal vector is
+$w = \sum_i \alpha_i y_i\phi(x_i)$ to get the originaly
+stated dual problem..
+
+\textbf{(b)} From complementary slackness, we know
+\[
+    \alpha_i \left(
+        y_i(w^T\phi(x_i)-b)-1
+    \right)=0.
+\]
+if $\alpha_i > 0$ than we have $y_i h(x_i)=1$.
+Since $y = \pm 1$, we have $h(x_i) = y_i$.
+Thus,
+\begin{align*}
+    & y_i = \sum_j \alpha_j y_j K(x_j,x_i) - b \\
+    \implies & b = \sum_j \alpha_j y_j K(x_j,x_i) - y_i
+\end{align*}
+
+\textbf{(c)} We know that data poitns are distinct,
+so the kernel matrix $K$ is positive definite.
+Let $Y=\mathbf{diag}(y)$.
+Since $Y$ is invertible, $Q=YKY$ is positive definite too.
+The objective in (5) is therefore strictly convex and
+has a unique minimizer.
+
+\begin{itemize}
+    \item $\lambda_{\min}(K) = -5.145\times 10^{-14} \approx 0$
+    \item $\lambda_{\max}(K) = 203.7$
+\end{itemize}
+The small negative minimum eigenvalue is due to rounding error.
+
+%%%%%%
+\subproblem{B}
+
+\textbf{(a)} From class discussion of active sets method for QP,
+\[
+    \min_{p_F} \frac{1}{2} p_F^T Q_{FF} p_F + g_F^T p_F
+    \quad \text{sub. to} \quad y_F^T p_F = 0
+\]
+Now we note:
+\[
+    Q_{FF} p_F + g_F + \nu y_F = 0
+    \implies Q_{FF} p_F + \nu y_F = -g_F
+\]
+Using the constraint $y_F^T p_F = 0$,
+we get the desired matrix form.\\
+\textbf{To show:} The system have unique solution.
+\begin{proof}
+    Consider homogeneous system
+    \[
+        \begin{bmatrix}
+            Q_{FF} & y_F \\
+            y_F^T & 0
+        \end{bmatrix}
+        \begin{bmatrix}
+            u \\
+            v
+        \end{bmatrix}
+        = 0
+    \]
+    This gives $Q_{FF} u + v y_F = 0$ and $y_F^T u = 0$.
+    Premultiply the first equation by $u^T$ to get
+    \[
+        u^T Q_{FF} u + v u^T y_F = 0
+    \]
+    Since $u^T y_F = 0$, we have $u^T Q_{FF} u = 0$.
+    Since $Q_{FF}$ is positive definite,
+    the only solution is $u=0$.
+    Then we consider $v y_F = 0$.
+    Since $y_F \neq 0$, we have $v=0$.
+    Hence, only trivial solution for homogeneous system,
+    which implies unique solution for the original problem.
+\end{proof}
+
+\textbf{(b)} Solving the restricted KKT system gives
+\[
+    p_F \approx (1.000,\ 1.000),
+    \quad \nu \approx 0.
+\]
+
+\textbf{(c)} The step size is $t=1$. Thus,
+\[
+    \alpha^{(1)}_{i_+}\approx 1.000,
+    \quad
+    \alpha^{(1)}_{i_-}\approx 1.000.
+\]
+
+\textbf{(d)} The working set check gives a release event. The released
+index and its multiplier are
+\[
+    j=839, \quad \lambda_j\approx -1.202.
+\]
+
+\textbf{(e)} The reported iteration values are
+\begin{itemize}
+    \item $p_{i_+}\approx 1.000$, $p_{i_-}\approx 1.000$
+    \item $\nu\approx 0$, $t=1$
+    \item Event: release, $j=839$, $\lambda_j\approx -1.202$
+    \item $\alpha^{(1)}_{i_+}\approx 1.000$,
+        $\alpha^{(1)}_{i_-}\approx 1.000$
+\end{itemize}
+
+
+%%%%%%
+\subproblem{C}
+
+\textbf{(a)} We solve (5) with CVXPY.
+We count index $i$ as a support
+vector when $\alpha_i>10^{-3}\max_j\alpha_j$.
+
+\begin{itemize}
+    \item Objective $f(\alpha) \approx -16.19$
+    \item Number of support vectors $=48$
+    \item $b\approx -0.6189$
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{
+        plots/CMO2026A3_28427_q2_decision_boundary.png
+    }
+    \caption{
+        SVM decision boundary}
+    \label{fig:q2_svm}
+\end{figure}
+
+\textbf{(b)} These values check the dual equality constraint, nonnegativity,
+and the objective gap:
+\begin{itemize}
+    \item $|y^T\alpha|\approx 0$
+    \item $\min_i\alpha_i=0$
+    \item $\alpha^TQ\alpha-\mathbf{1}^T\alpha=0$
+\end{itemize}
