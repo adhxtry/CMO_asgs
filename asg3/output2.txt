@@ -1,0 +1,28 @@
+
+QUESTION 2.A: ============
+lambda min = -5.1447178727621274e-14
+lambda max = 203.7040487407299
+
+QUESTION 2.B: ============
+(b) KKT system soltuions
+	p_F = [1.00002224 1.00002224]
+	nu = -1.1102477140877407e-16
+(c) step size and update
+	t = 1.0
+	alpha_i_pos = 1.0000222387854518
+	alpha_i_neg = 1.0000222387854516
+(d) optimality check on working set
+	event = release
+	j = 839
+	lam_j = -1.2018165977315378
+(e) reported iteration data
+
+QUESTION 2.C: ============
+(a) cvxpy full solution
+	objective = -16.19107211084349
+	num_sv = 48
+	b = -0.6189460906698757
+(b) KKT optimality verification
+	abs_y_alpha = 8.883834938061505e-15
+	min_alpha = 0.0
+	gap = 0.0
