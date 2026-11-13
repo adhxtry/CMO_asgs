@@ -343,6 +343,7 @@ sort_idx = np.argsort(x_vals)
 x_sorted = x_vals[sort_idx]
 q_sorted = q_hist[sort_idx]
 
+plt.figure()
 plt.plot(x_sorted, q_sorted, marker='.')
 plt.scatter(
     -m_star, q_star, marker='*', color='r',
