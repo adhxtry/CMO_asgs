@@ -131,11 +131,19 @@ with constant $1 + \lambda$.
 %%%
 \textbf{(b)}
 \begin{itemize}
-    \item K =
-    \item oq1A =  ; oq1At =
-    \item $f_\lambda(x_B) = $
+    \item $K = 2286$
+    \item $\mathrm{oq1A} = 2286$; $\mathrm{oq1At} = 2286$
+    \item $f_\lambda(x_B) = 12.96$
 \end{itemize}
-%% TODO: Add the two plots for residual and number of active constraints.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{plots/CMO2026A3_28427_q1_b_rho.png}
+    \hfill
+    \includegraphics[width=0.48\textwidth]{plots/CMO2026A3_28427_q1_b_ext_cnt.png}
+    \caption{Convergence of gradient projection method}
+    \label{fig:q1_b_residual_and_active}
+\end{figure}
 
 %%%
 \textbf{(c)} Since unconstrained problem:
@@ -147,11 +155,10 @@ Also, $v^T M v = \|Av\|^2 + \lambda \|v\|^2 \ge \lambda \|v\|^2$. \\
 Thus, $M$ is symmetric PD.
 
 \begin{itemize}
-    \item $f_\lambda(x_T) =$
-    \item $f_\lambda(x_C) =$
-    \item $f_\lambda(x_B) =$
+    \item $f_\lambda(x_T) = 5.24$
+    \item $f_\lambda(x_C) = 197.38$
+    \item $f_\lambda(x_B) = 12.96$
 \end{itemize}
-%%% TODO: Add values above
 
 \textbf{(d)} Since $\mathcal{C} \subset \mathrm{R}^n$ the relation
 $f_\lambda(\hat{x}) \le f_\lambda(x)$ holds for all $x \in \mathcal{C}$.
@@ -162,7 +169,13 @@ Since both are in $\mathcal{C}$, $x_C$
 is definitely not the minimizer of $f_\lambda$.
 
 \textbf{(f)}
-%%% TODO: Add the side-by-side subplots for y, x_B, x_C, x_T
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{plots/CMO2026A3_28427_q1_b_side_by_side.png}
+    \caption{Side-by-side comparison of blurred,
+    unconstrained, projected, and constrained solutions.}
+    \label{fig:q1_b_side_by_side}
+\end{figure}
 
 
 %%%%%%
@@ -186,18 +199,28 @@ since $f_\lambda$ and $\mathcal{C}$ is convex, KKT is sufficient.
 The solution is unique since $f_\lambda$ is strictly convex.
 
 \textbf{(b)}
-%%% TODO: add the 6 values
 \begin{itemize}
-    \item
+    \item $|L| = 50502$
+    \item $|U| = 1749$
+    \item $|F| = 13285$
+    \item $\max_{i \in F} |g_i| \approx 0$
+    \item $\min_{i \in L} g_i \approx 0$
+    \item $\max_{i \in U} g_i \approx 0$
 \end{itemize}
-No KKT conditions are violeted, within the margin of floating point error.
+No KKT conditions are violated,
+within the margin of floating point error.
 
 \textbf{(c)}
-%%% TODO: add the 6 values
 \begin{itemize}
-    \item
+    \item $|L| = 28295$
+    \item $|U| = 1429$
+    \item $|F| = 35812$
+    \item $\max_{i \in F} |g_i| = 0.11$
+    \item $\min_{i \in L} g_i = 0.025$
+    \item $\max_{i \in U} g_i = 0.079$
 \end{itemize}
-Total values violeted are \_, with \_ from F, \_ from L and \_ from U.
+Total values violeted are 37241, with 35812 from F,
+0 from L and 1429 from U.
 
 
 %%%%%%
@@ -234,14 +257,14 @@ For $\mu > 0$ and $\lambda = 1/\mu$, we have:
     && & = \mu \left( f_\lambda(x_\lambda) - \frac{1}{2}\delta^2 \right) \\
 \end{align*}
 
-%%% TODO: Put the value here
-\textbf{(b)} $\|Ax_B - y\|/\delta = $.
+\textbf{(b)} $\|Ax_B - y\|/\delta = 0.903$.
 Yes! Because of \textit{slater's condition},
 strong duality hold (\cite{slater_condition_wikipedia}).
 Here slater's condition is satisfied since new problem is convex
 and $x_B \in \mathcal{C}$ and $\|Ax_B - y\| < \delta$ (strictly feasible).
 
-\textbf{(c)} \textbf{To show:} $\exists \mu^* > 0$ which maximizes $q(\mu)$.
+\textbf{(c)} \textbf{To show:}
+$\exists \mu^* > 0$ which maximizes $q(\mu)$.
 \begin{proof}
     Since $q(\mu)$ is strongly concave,
     it has a unique maximum at some $\mu^* >= 0$.\\
@@ -265,7 +288,39 @@ and $x_B \in \mathcal{C}$ and $\|Ax_B - y\| < \delta$ (strictly feasible).
 \end{proof}
 
 \textbf{(d)}
-%%% TODO: Add the two plots and report all values
+\begin{itemize}
+    \item $\lambda^* = 0.0092$ ($\log_{10}(\lambda^*) \approx -2$)
+    \item $T = 16$
+    \item Oracle calls: $\text{oq1A} = 8307$, $\text{oq1At} = 8307$
+    \item Residual ratio: $\|Ax_D - y\| / \delta = 0.9999899$
+    \item Primal value: $p^* = \frac{1}{2}\|x_D\|^2 \approx 1730.2$
+    \item Dual value: $q(1/\lambda^*) \approx 1730.2$
+    \item Relative duality gap: $|p - q(1/\lambda^*)| / p \approx 0$
+    \item Norms: $\|x_B\| \approx 67.16$,
+        $\|x_D\| \approx 58.83$
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/CMO2026A3_28427_q1_d_dual_plot.png}
+    \caption{Plot of dual value against
+    $\log_{10}(1/\lambda_t)$}
+    \label{fig:q1_d_dual}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{plots/CMO2026A3_28427_q1_d_side_by_side.png}
+    \caption{
+        Comparison of reconstruction $x_B$
+        ($\lambda = 10^{-3}$) and
+        optimal reconstruction $x_D$
+        ($\lambda^* \approx 0.0092$).
+    }
+    \label{fig:q1_d_side_by_side}
+\end{figure}
+
+\paragraph{}
 
 \textbf{(e)}
 \begin{itemize}
