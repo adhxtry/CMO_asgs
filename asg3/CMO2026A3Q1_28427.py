@@ -129,7 +129,7 @@ calls_b = oracle_calls()
 print("(b) Gradient Projection:")
 print(f"\tK = {k_conv}")
 print(f"\toq1A calls = {calls_b['oq1A']}, oq1At calls = {calls_b['oq1At']}")
-print(f"\tf_lambda(x_B) = {f_lam(x_final):.6f}")
+print(f"\tf_lambda(x_B) = {f_lam(x_final)}")
 print(f"\tConverged = {converged}")
 
 # rho vs k plot, log vertical axis
@@ -195,9 +195,9 @@ print(f"(c) Unconstrained Minimization:")
 k_cg, x_conj, cg_conv = CG_SOLVE()
 x_proj_conj = Pc(x_conj)
 
-print(f"\tf_lam(x_T) = {f_lam(x_conj):.6f}")
-print(f"\tf_lam(x_C) = {f_lam(x_proj_conj):.6f}")
-print(f"\tf_lam(x_B) = {f_lam(x_final):.6f}")
+print(f"\tf_lam(x_T) = {f_lam(x_conj)}")
+print(f"\tf_lam(x_C) = {f_lam(x_proj_conj)}")
+print(f"\tf_lam(x_B) = {f_lam(x_final)}")
 
 ### part (f)
 
@@ -263,11 +263,11 @@ DEL = 0.02 * 256 # 5.12
 
 ### part(a)
 val = np.linalg.norm(A(x_final) - y) / DEL
-print(f"||Ax_B - y|| / delta = {val:.6f}")
+print(f"||Ax_B - y|| / delta = {val}")
 
 def bisect_lambda(
-        a: float = -4.0, b: float = 0.0, tol: float = 1e-6,
-        m: Var = None, q: Var = None
+        a: float = -4.0, b: float = 0.0, tol: float = 1e-4,
+        tau:float = 1e-6, m: Var = None, q: Var = None
     ):
     """
     Bisection on log10(lambda) to choose lambda* through duality
@@ -280,42 +280,88 @@ def bisect_lambda(
     x = np.zeros_like(y, dtype=float)
     t = 0
     while (b - a) >= tol:
-        m_t = 0.5 * (a + b)
-        m.val = m_t
-        lam_t = 10 ** m_t
+        m.val = 0.5 * (a + b)
+        lam_t = 10 ** m.val
         # use previous x for next iteration
-        x, _, _res, _ = grad_proj(
-            x0=x, tau=1e-6, lam=lam_t
-        )
-        # |Ax - y|
-        r = np.sum(_res * _res)
+        x, _, _res, _ = grad_proj(x0=x, tau=tau, lam=lam_t)
+        # Ax - y
+        res_sq = np.sum(_res * _res)
         # compute dual function value
-        f = 0.5 * (r + lam_t * np.sum(x * x))
+        f = 0.5 * ( res_sq + lam_t * np.sum(x * x) )
         q.val = (1.0 / lam_t) * (f - 0.5 * DEL**2)
         # update bounds
-        if r > DEL:
-            b = m_t
+        if np.sqrt(res_sq) > DEL:
+            b = m.val
         else:
-            a = m_t
+            a = m.val
         t += 1
 
     lam_star = 10.0 ** (0.5 * (a + b))
-    return lam_star, 0.5 * (a + b), t, x
+    m_star = 0.5 * (a + b)
+    return lam_star, m_star, t, x
 
 ### part (d)
 reset_calls()
 m_var = LoggedVar()
 q_var = LoggedVar()
 
-lam_star, m_star, T_bisect, x_warm = bisect_lambda(m=m_var, q=q_var)
+lam_star, m_star, T_bisect, x_last = bisect_lambda(m=m_var, q=q_var)
+
 print(f"Bisection lambda search:")
 print(f"\tT = {T_bisect}")
-print(f"\tlambda* = {m_star:.5f}")
-print(f"\tlog10(lambda*) = {lam_star:.8e}")
+print(f"\tlambda* = {lam_star}")
+print(f"\tlog10(lambda*) = {m_star}")
 
-x_D, _, _, _ = grad_proj(x0=x_warm, tau=1e-8, lam=lam_star)
+calls = oracle_calls()
+print(f"\toq1A calls = {calls['oq1A']}, oq1At calls = {calls['oq1At']}")
+
+x_D, _, res_D, _ = grad_proj(x0=x_last, tau=1e-6, lam=lam_star)
+res_D_norm = np.linalg.norm(res_D)
+print(f"\tr(x_D)/delta = {res_D_norm / DEL}")
+
+p = 0.5 * np.sum(x_D * x_D)
+f_lam_star = 0.5 * res_D_norm**2 + 0.5 * lam_star * np.sum(x_D * x_D)
+q_star = (1.0 / lam_star) * (f_lam_star - 0.5 * DEL**2)
+duality_gap = (p - q_star) / p
+
+print(f"\tp* = {p}")
+print(f"\tq(1/lambda*) = {q_star}")
+print(f"\t(p - q)/p = {duality_gap}")
+
+norm_xB = np.linalg.norm(x_final)
+norm_xD = np.linalg.norm(x_D)
+print(f"\t||x_B|| = {norm_xB}")
+print(f"\t||x_D|| = {norm_xD}")
+
+# plot of dual function vs -log10(lambda)
+m_hist = np.array(m_var.history())
+q_hist = np.array(q_var.history())
+
+# Get x-values and sort them along with corresponding y-values
+x_vals = -m_hist
+sort_idx = np.argsort(x_vals)
+x_sorted = x_vals[sort_idx]
+q_sorted = q_hist[sort_idx]
+
+plt.plot(x_sorted, q_sorted, marker='.')
+plt.scatter(
+    -m_star, q_star, marker='*', color='r',
+    label='q(1/lambda*)', zorder=5
+)
+plt.xlabel(r'$-\log_{10}(\lambda)$')
+plt.ylabel(r'$q(1/\lambda)$')
+plt.title('Dual Function vs -log10(lambda)')
+plt.legend()
+save_plot("q1_d_dual_plot")
+
+# plot image side by side
+pageplots(
+    [x_final, x_D],
+    titles=["x_B (Part B)", "x_D (Part D)"]
+)
+save_plot("q1_d_side_by_side")
 
 # save npy file
 npy_out = np.stack([x_final, x_D]).astype(np.float32)
 np.save(f"CMO2026A3_{ROLL_NO}.npy", npy_out)
-print(f"\nSaved CMO2026A3_{ROLL_NO}.npy with shape {npy_out.shape} and dtype {npy_out.dtype}")
+print("Saved npy file with x_B and x_D init.")

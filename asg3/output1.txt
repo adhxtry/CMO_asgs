@@ -1,0 +1,45 @@
+
+QUESTION 1.B: ============
+(b) Gradient Projection:
+	K = 2286
+	oq1A calls = 2286, oq1At calls = 2286
+	f_lambda(x_B) = 12.962835328041773
+	Converged = True
+(c) Unconstrained Minimization:
+	f_lam(x_T) = 5.24293786661869
+	f_lam(x_C) = 197.38064328924654
+	f_lam(x_B) = 12.962835328041773
+(f) Plots saved of side by side comparision
+
+QUESTION 1.C: ============
+(b) KKT stats for x_B:
+	|L| = 50502, |U| = 1749, |F| = 13285
+	max in F | |g_i| = 2.5969201510127847e-06
+	min in L |  g_i  = 2.696245835469985e-07
+	max in U |  g_i  = -1.3107241211341748e-06
+	Violetions in F  : 0
+	Violetions in L  : 0
+	Violetions in U  : 0
+(c) KKT stats for x_C:
+	|L| = 28295, |U| = 1429, |F| = 35812
+	max in F | |g_i| = 0.10982339734858082
+	min in L |  g_i  = 0.024749600042630066
+	max in U |  g_i  = 0.07873489678120135
+	Violetions in F  : 35812
+	Violetions in L  : 0
+	Violetions in U  : 1429
+
+QUESTION 1.D: ============
+||Ax_B - y|| / delta = 0.9038264074923447
+Bisection lambda search:
+	T = 16
+	lambda* = 0.009203621294041925
+	log10(lambda*) = -2.036041259765625
+	oq1A calls = 8307, oq1At calls = 8307
+	r(x_D)/delta = 0.9999899854670709
+	p* = 1730.2228288949718
+	q(1/lambda*) = 1730.1943049423776
+	(p - q)/p = 1.6485710463350398e-05
+	||x_B|| = 67.1645016574656
+	||x_D|| = 58.825552762298315
+Saved npy file with x_B and x_D init.
