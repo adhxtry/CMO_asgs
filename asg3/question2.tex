@@ -133,27 +133,30 @@ index and its multiplier are
 \textbf{(a)} We solve (5) with CVXPY.
 We count index $i$ as a support
 vector when $\alpha_i>10^{-3}\max_j\alpha_j$.
+For any such support vector, we compute $b$ from
+the formula we used earlier.
 
 \begin{itemize}
-    \item Objective $f(\alpha) \approx -16.19$
-    \item Number of support vectors $=48$
-    \item $b\approx -0.6189$
+    \item $f(\alpha) = -16.19$
+    \item \# support vectors $=48$
+    \item $b = -0.6189$
 \end{itemize}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{
+    \includegraphics[width=0.8\textwidth]{
         plots/CMO2026A3_28427_q2_decision_boundary.png
     }
-    \caption{
-        SVM decision boundary}
+    \caption{SVM decision boundary}
     \label{fig:q2_svm}
 \end{figure}
 
-\textbf{(b)} These values check the dual equality constraint, nonnegativity,
-and the objective gap:
+\textbf{(b)}
+The three checks correspond to the KKT conditions from above:
 \begin{itemize}
-    \item $|y^T\alpha|\approx 0$
-    \item $\min_i\alpha_i=0$
-    \item $\alpha^TQ\alpha-\mathbf{1}^T\alpha=0$
+    \item $|y^T\alpha|\approx 0$ checks stationarity w.r.t.
+        $b$, giving us $y^T\alpha=0$.
+    \item $\min_i \alpha_i=0$ checks dual feasibility.
+    \item $\alpha^T Q \alpha - 1^T\alpha=0$
+        checks slackness.
 \end{itemize}
