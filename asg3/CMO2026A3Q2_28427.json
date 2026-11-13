@@ -1,0 +1,34 @@
+{
+  "q2_comment": {
+    "text": "I feel inspired by the level of complexity of CMO assignments. Whoever cooked them, have my utmost respect. o7 (salute emoji)"
+  },
+  "q2_iteration": {
+    "alpha_i_minus": 1.0000222387854516,
+    "alpha_i_plus": 1.0000222387854518,
+    "event": "release",
+    "j": 839,
+    "lam_j": -1.2018165977315378,
+    "nu": -1.1102477140877407e-16,
+    "p_i_minus": 1.0000222387854516,
+    "p_i_plus": 1.0000222387854518,
+    "srno": 28427,
+    "t": 1.0
+  },
+  "q2_mercer": {
+    "lambda_max_K": 203.7040487407299,
+    "lambda_min_K": -5.1447178727621274e-14,
+    "srno": 28427
+  },
+  "q2_solution": {
+    "b": -0.6189460906698757,
+    "num_sv": 48,
+    "objective": -16.19107211084349,
+    "srno": 28427
+  },
+  "q2_verify": {
+    "abs_y_alpha": 8.883834938061505e-15,
+    "gap": 0.0,
+    "min_alpha": 0.0,
+    "srno": 28427
+  }
+}
