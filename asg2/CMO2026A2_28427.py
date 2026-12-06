@@ -257,7 +257,7 @@ def CG_RESTART(
         u: Var = None, norm_ratio: Var = None
     ):
     """
-    Restarted CG at every m stesp.
+    Restarted CG at every m steps.
     Direction is reset u^{k+1} = -g_{k+1} whenever k+1 is a multiple of m.
 
     Parameters:
